@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA Digital : des logiciels qui font le compte</title>
+<meta name="description" content="NEXORA Digital : logiciels de gestion simples pour entrepreneurs et PME au Togo. Caisse, facturation, stock, comptabilité, paie. Un fichier, sans installation.">
+<style>
+  :root { --vert:#0b6b4f; --vert2:#14a37a; --or:#ffb703; --rouge:#e63946; --fond:#f6f8f7; --texte:#17231e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--texte); background:var(--fond); }
+  header { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid #e3e9e6; }
+  .nav { max-width:1100px; margin:auto; display:flex; align-items:center; justify-content:space-between; padding:14px 20px; }
+  .logo { font-weight:800; color:var(--vert); font-size:20px; letter-spacing:.5px; }
+  .logo span { color:var(--or); }
+  .nav a { color:var(--texte); text-decoration:none; margin-left:18px; font-weight:600; font-size:15px; }
+  .hero { background:linear-gradient(135deg,var(--vert),#0f8a66 60%,var(--vert2)); color:#fff; padding:90px 20px 100px; text-align:center; position:relative; overflow:hidden; }
+  .hero h1 { font-size:clamp(30px,5vw,52px); margin:0 0 14px; line-height:1.15; }
+  .hero .slogan { font-size:clamp(17px,2.5vw,22px); min-height:34px; opacity:.95; }
+  .curseur { display:inline-block; width:2px; background:#fff; margin-left:3px; animation:clign 1s steps(2) infinite; }
+  @keyframes clign { 50% { opacity:0; } }
+  .btn { display:inline-block; padding:14px 26px; border-radius:999px; font-weight:800; text-decoration:none; border:0; cursor:pointer; font-size:16px; transition:transform .15s, box-shadow .15s; }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,.18); }
+  .btn-or { background:var(--or); color:#1b1b1b; margin-top:26px; }
+  .btn-vert { background:var(--vert); color:#fff; }
+  .btn[disabled] { background:#c9d3cf; color:#50605a; cursor:not-allowed; transform:none; box-shadow:none; }
+  .bulles span { position:absolute; bottom:-60px; width:26px; height:26px; background:rgba(255,255,255,.18); border-radius:50%; animation:monte 9s linear infinite; }
+  @keyframes monte { to { transform:translateY(-120vh); opacity:0; } }
+  section { max-width:1100px; margin:auto; padding:70px 20px; }
+  h2 { font-size:clamp(24px,3.5vw,34px); margin:0 0 10px; color:var(--vert); }
+  .intro { color:#405049; max-width:680px; margin-bottom:30px; font-size:17px; }
+  .vision { background:#fff; border-radius:18px; padding:40px; display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; box-shadow:0 6px 24px rgba(0,0,0,.05); }
+  .vision p { font-size:17px; line-height:1.6; margin:0 0 12px; }
+  .video { background:#0f1d18; color:#fff; border-radius:14px; aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; padding:20px; }
+  .video video { width:100%; height:100%; border-radius:14px; }
+  .video .play { width:64px; height:64px; border-radius:50%; background:var(--or); color:#1b1b1b; display:flex; align-items:center; justify-content:center; font-size:26px; margin-bottom:12px; }
+  .filtres { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 24px; }
+  .filtres button { border:1px solid #cfd9d4; background:#fff; padding:8px 14px; border-radius:999px; cursor:pointer; font-weight:600; font-size:14px; }
+  .filtres button.on { background:var(--vert); color:#fff; border-color:var(--vert); }
+  .grille { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px; }
+  .carte { background:#fff; border-radius:16px; padding:22px; box-shadow:0 4px 14px rgba(0,0,0,.05); display:flex; flex-direction:column; transition:transform .2s, box-shadow .2s; animation:apparait .5s ease both; }
+  .carte:hover { transform:translateY(-4px); box-shadow:0 12px 28px rgba(0,0,0,.1); }
+  @keyframes apparait { from { opacity:0; transform:translateY(12px); } }
+  .carte h3 { margin:0 0 8px; font-size:19px; }
+  .carte .desc { color:#4b5d55; font-size:15px; line-height:1.5; flex:1; }
+  .prix { font-weight:800; font-size:20px; color:var(--rouge); margin:14px 0; }
+  .prix small { display:block; font-size:13px; color:#6a7a73; font-weight:600; }
+  .carte .btn { text-align:center; }
+  .tag { display:inline-block; background:#eaf6f1; color:var(--vert); font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px; align-self:flex-start; }
+  .pourquoi { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
+  .pourquoi div { background:#fff; border-radius:14px; padding:22px; }
+  .pourquoi b { font-size:17px; color:var(--vert); }
+  .final { background:var(--texte); color:#fff; text-align:center; border-radius:20px; padding:50px 24px; margin:0 20px 40px; }
+  .final h2 { color:#fff; }
+  footer { text-align:center; color:#6a7a73; font-size:14px; padding:30px 20px 50px; }
+
+  .hero { min-height:520px; display:flex; align-items:center; justify-content:center; }
+  .fond-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+  .hero .fond, .voile, .contenu { z-index:1; }
+  .fond-video ~ .fond { z-index:0; }
+  .hero .fond { position:absolute; inset:0; width:100%; height:100%; }
+  .voile { position:absolute; inset:0; background:linear-gradient(90deg,rgba(6,40,30,.85),rgba(6,40,30,.4)); }
+  .contenu { position:relative; max-width:760px; text-align:left; padding:0 10px; }
+  .hero h1 { font-size:clamp(32px,5vw,56px); }
+  .sous { font-size:clamp(16px,2vw,19px); opacity:.92; max-width:600px; margin:18px 0 0; }
+  .barre { transform-box:fill-box; transform-origin:bottom; animation:monte-barre 4s ease-in-out infinite alternate; }
+  @keyframes monte-barre { from { transform:scaleY(.3); } to { transform:scaleY(1); } }
+  .courbe { stroke-dasharray:1400; stroke-dashoffset:1400; animation:trace 6s ease-in-out infinite alternate; }
+  @keyframes trace { to { stroke-dashoffset:0; } }
+  .piece { animation:flotte 5s ease-in-out infinite alternate; }
+  @keyframes flotte { to { transform:translateY(-18px); } }
+  .grille-anim { animation:defile 20s linear infinite; }
+  @keyframes defile { to { transform:translateX(120px); } }
+  @media (max-width:760px) { .vision { grid-template-columns:1fr; padding:26px; } .nav a { display:none; } }
+  :root { --vert:#0b6b4f; --vert2:#14a37a; --or:#ffb703; --rouge:#e63946; --fond:#f6f8f7; --texte:#17231e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--texte); background:var(--fond); overflow-x:hidden; }
+  header { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid #e3e9e6; }
+  .nav { max-width:1100px; margin:auto; display:flex; align-items:center; justify-content:space-between; padding:14px 20px; }
+  .logo { font-weight:800; color:var(--vert); font-size:20px; letter-spacing:.5px; text-decoration:none; }
+  .logo span { color:var(--or); }
+  .nav a.retour { color:var(--texte); text-decoration:none; font-weight:600; font-size:15px; }
+
+  /* Bandeau d'entrée animé */
+  .bandeau { position:relative; overflow:hidden; color:#fff; text-align:center; padding:70px 20px 80px;
+    background:linear-gradient(135deg,var(--vert),#0f8a66 60%,var(--vert2)); }
+  .bandeau::before { content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);
+    background-size:60px 60px; animation:defile 18s linear infinite; }
+  .bandeau > * { position:relative; }
+  .bandeau h1 { font-size:clamp(30px,5vw,50px); margin:0 0 12px; }
+  .bandeau p { margin:0; font-size:18px; opacity:.95; }
+  .bandeau .sep { display:inline-block; width:90px; height:4px; border-radius:4px; background:var(--or); margin-top:18px; transform-origin:left; animation:ligne 1s .3s ease both; }
+  @keyframes defile { to { background-position:60px 60px; } }
+  @keyframes ligne { from { transform:scaleX(0); } }
+
+  .liste { max-width:1100px; margin:auto; padding:50px 20px 70px; }
+  .filtres { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 24px; }
+  .filtres button { border:1px solid #cfd9d4; background:#fff; padding:8px 14px; border-radius:999px; cursor:pointer; font-weight:600; font-size:14px; transition:transform .15s, background .2s; }
+  .filtres button:hover { transform:translateY(-2px); }
+  .filtres button.on { background:var(--vert); color:#fff; border-color:var(--vert); }
+  .grille { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:22px; perspective:900px; }
+
+  /* Cartes : apparition en cascade et effet 3D au survol */
+  .carte { background:#fff; border-radius:16px; padding:22px; box-shadow:0 4px 14px rgba(0,0,0,.06); display:flex; flex-direction:column; position:relative; overflow:hidden;
+    opacity:0; transform:translateY(40px) rotateX(12deg); transition:transform .25s ease, box-shadow .25s ease, opacity .6s ease; transform-style:preserve-3d; }
+  .carte.visible { opacity:1; transform:translateY(0) rotateX(0); }
+  .carte::after { content:""; position:absolute; top:-50%; left:-60%; width:40%; height:200%; background:linear-gradient(115deg,transparent,rgba(255,255,255,.55),transparent); transform:rotate(20deg); pointer-events:none; }
+  .carte.visible:hover::after { animation:reflet .9s ease; }
+  @keyframes reflet { from { left:-60%; } to { left:130%; } }
+  .carte:hover { box-shadow:0 16px 32px rgba(0,0,0,.14); }
+  .carte h3 { margin:0 0 8px; font-size:19px; }
+  .carte .desc { color:#4b5d55; font-size:15px; line-height:1.5; flex:1; }
+  .prix { font-weight:800; font-size:20px; color:var(--rouge); margin:14px 0; }
+  .tag { display:inline-block; background:#eaf6f1; color:var(--vert); font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px; align-self:flex-start; }
+  .btn { display:inline-block; padding:12px 22px; border-radius:999px; font-weight:800; text-decoration:none; border:0; cursor:pointer; font-size:16px; position:relative; overflow:hidden; text-align:center; transition:transform .15s, box-shadow .15s; }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,.18); }
+  .btn-vert { background:var(--vert); color:#fff; }
+  .btn-or { background:var(--or); color:#1b1b1b; }
+  .btn[disabled] { background:#c9d3cf; color:#50605a; cursor:not-allowed; transform:none; box-shadow:none; }
+  .btn .onde { position:absolute; border-radius:50%; background:rgba(255,255,255,.5); transform:scale(0); animation:onde .6s ease-out forwards; pointer-events:none; }
+  @keyframes onde { to { transform:scale(4); opacity:0; } }
+
+  /* Rideau de transition */
+  .rideau { position:fixed; inset:0; z-index:100; pointer-events:none; background:linear-gradient(135deg,var(--vert),var(--vert2)); transform:scaleY(0); transform-origin:bottom; }
+  .rideau.sortie { pointer-events:all; animation:monte-rideau .6s cubic-bezier(.7,0,.2,1) forwards; }
+  .rideau.entree { transform:scaleY(1); transform-origin:top; animation:descend-rideau .7s cubic-bezier(.7,0,.2,1) forwards; }
+  .rideau .marque { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:clamp(26px,5vw,44px); opacity:0; }
+  .rideau.sortie .marque { animation:apparait-marque .5s .25s forwards; }
+  @keyframes monte-rideau { from { transform:scaleY(0); } to { transform:scaleY(1); } }
+  @keyframes descend-rideau { from { transform:scaleY(1); } to { transform:scaleY(0); transform-origin:top; } }
+  @keyframes apparait-marque { to { opacity:1; } }
+  .marque span { color:var(--or); margin-left:8px; }
+
+  footer { text-align:center; color:#6a7a73; font-size:14px; padding:30px 20px 50px; }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+
+  #vue-admin { max-width:1100px; margin:0 auto; padding:24px 20px 60px; }
+  #vue-admin .entete { background:var(--vert); color:#fff; padding:18px 24px; margin:0 -20px 24px; }
+  #vue-admin .entete h1 { margin:0; font-size:22px; }
+  #vue-admin .entete p { margin:6px 0 0; font-size:14px; opacity:.9; }
+  #vue-admin .fiche { background:#fff; border-radius:14px; padding:22px; margin-bottom:22px; box-shadow:0 4px 14px rgba(0,0,0,.05); }
+  #vue-admin h2 { margin:0 0 6px; font-size:19px; color:var(--vert); }
+  #vue-admin .aide { color:#4b5d55; font-size:14px; margin:0 0 14px; line-height:1.5; }
+  #vue-admin .etapes { margin:0 0 6px; padding-left:20px; font-size:14px; line-height:1.7; }
+  #vue-admin label { display:block; font-weight:600; font-size:14px; margin:12px 0 4px; }
+  #vue-admin input, #vue-admin select, #vue-admin textarea { width:100%; padding:10px 12px; border:1px solid #cfd9d4; border-radius:8px; font:inherit; font-size:15px; }
+  #vue-admin textarea { min-height:80px; resize:vertical; }
+  #vue-admin .deux { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  #vue-admin .msg { font-size:14px; margin:10px 0 0; min-height:18px; }
+  #vue-admin .msg.ko { color:#c1121f; font-weight:600; }
+  #vue-admin .msg.ok { color:var(--vert); font-weight:600; }
+  #vue-admin button { background:var(--vert); color:#fff; border:0; border-radius:999px; padding:11px 20px; font-weight:700; font-size:15px; cursor:pointer; margin-top:14px; }
+  #vue-admin button.secondaire { background:#fff; color:var(--vert); border:1px solid var(--vert); }
+  #vue-admin table { width:100%; border-collapse:collapse; font-size:14px; }
+  #vue-admin th, #vue-admin td { text-align:left; padding:8px 6px; border-bottom:1px solid #e3e9e6; vertical-align:middle; }
+  #vue-admin th { color:#4b5d55; font-weight:700; }
+  #vue-admin td input { padding:7px 9px; font-size:14px; }
+  #vue-admin .nouveau td { background:#fff8e1; }
+  #vue-admin .retirer { background:#fff; color:#c1121f; border:1px solid #c1121f; padding:5px 10px; font-size:13px; margin:0; }
+  #vue-admin .badge { font-size:12px; padding:3px 8px; border-radius:999px; background:#eaf6f1; color:var(--vert); font-weight:700; }
+  #vue-admin .badge.non { background:#fdecea; color:#c1121f; }
+  .vue[hidden] { display:none !important; }
+  .vue { animation:vue-entree .5s ease both; }
+  @keyframes vue-entree { from { opacity:0; transform:translateY(14px); } }
+
+</style>
+</head>
+<body>
+<div class="rideau" id="rideau" aria-hidden="true"><div class="marque">NEXORA<span>Digital</span></div></div>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#accueil">NEXORA<span> Digital</span></a>
+    <nav id="nav-accueil"><a class="vers-produits" href="#produits">Nos logiciels</a><a href="#vision">Notre vision</a><a href="#contact">Contact</a></nav>
+    <nav id="nav-produits" hidden><a class="retour" href="#accueil">← Retour à l'accueil</a></nav>
+  </div>
+</header>
+
+<div class="vue" id="vue-accueil">
+<div class="hero">
+  <svg class="fond" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b6b4f"/><stop offset="1" stop-color="#14a37a"/></linearGradient>
+      <linearGradient id="barre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ffb703" stop-opacity=".35"/></linearGradient>
+    </defs>
+    <rect width="1200" height="500" fill="url(#g1)"/>
+    <g stroke="rgba(255,255,255,.12)" stroke-width="1">
+      <path class="grille-anim" d="M0 60H1200M0 120H1200M0 180H1200M0 240H1200M0 300H1200M0 360H1200M0 420H1200M120 0V500M240 0V500M360 0V500M480 0V500M600 0V500M720 0V500M840 0V500M960 0V500M1080 0V500"/>
+    </g>
+    <g fill="url(#barre)" opacity=".5">
+      <rect class="barre" x="90" y="300" width="46" height="200" style="animation-delay:0s"/>
+      <rect class="barre" x="190" y="260" width="46" height="240" style="animation-delay:.3s"/>
+      <rect class="barre" x="290" y="220" width="46" height="280" style="animation-delay:.6s"/>
+      <rect class="barre" x="990" y="200" width="46" height="300" style="animation-delay:.9s"/>
+      <rect class="barre" x="1090" y="150" width="46" height="350" style="animation-delay:1.2s"/>
+    </g>
+    <path class="courbe" d="M0 380 C200 330 300 360 450 290 S700 220 850 200 S1050 120 1200 90" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    <g fill="#ffd166" opacity=".35">
+      <circle class="piece" cx="620" cy="110" r="14"/><circle class="piece" cx="700" cy="170" r="10" style="animation-delay:1s"/><circle class="piece" cx="540" cy="200" r="8" style="animation-delay:2s"/>
+    </g>
+  </svg>
+  <video class="fond-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+    <source src="video/fond.mp4" type="video/mp4">
+  </video>
+  <div class="voile"></div>
+  <div class="contenu">
+    <h1>Ça compte pour vous.<br>Nous, on s'en occupe.</h1>
+    <div class="slogan" id="slogan"></div>
+    <p class="sous">Choisissez le logiciel qui vous fait gagner du temps : caisse, stock, factures ou paie. Un seul fichier, sans installation, et vos données restent chez vous.</p>
+    <a class="btn btn-or vers-produits" href="#produits">Voir les produits</a>
+  </div>
+</div>
+
+<section id="vision">
+  <div class="vision">
+    <div>
+      <h2>Notre vision</h2>
+      <p>Chez NEXORA Digital, nous pensons qu'un entrepreneur doit passer son temps à faire grandir son affaire, pas à chercher ses chiffres.</p>
+      <p>Nous créons des logiciels simples, qui tiennent dans un seul fichier, fonctionnent sans installation et parlent votre langue : caisse, stock, factures, paie. Le compte est bon, et il reste dans vos mains.</p>
+    </div>
+    <div class="video" id="video">
+      <!-- Pour une vidéo : placer le fichier video/presentation.mp4 dans le dossier du site. -->
+      <div class="play">▶</div>
+      <div>Vidéo de présentation à venir</div>
+    </div>
+  </div>
+</section>
+
+
+<section>
+  <h2>Pourquoi ça marche ?</h2>
+  <div class="pourquoi">
+    <div><b>Sans installation</b><p>Un fichier, un navigateur, c'est tout.</p></div>
+    <div><b>Vos données chez vous</b><p>Elles restent dans l'appareil. Pas de cloud à payer.</p></div>
+    <div><b>Excel et PDF</b><p>Exportez et importez vos données en Excel, imprimez en PDF.</p></div>
+    <div><b>Plusieurs moyens de paiement</b><p>Dont le Mobile Money, pour payer simplement.</p></div>
+  </div>
+</section>
+
+<div class="final" id="contact">
+  <h2>Prêt à ne plus compter sur vos doigts ?</h2>
+  <p>Choisissez votre logiciel et commencez aujourd'hui.</p>
+  <a class="btn btn-or vers-produits" href="#produits">Voir les produits</a>
+  <p style="margin-top:26px;font-size:15px">WhatsApp : <a style="color:#ffd166" href="https://wa.me/22899260927">+228 99 26 09 27</a> · Email : <a style="color:#ffd166" href="mailto:nexoranum@gmail.com">nexoranum@gmail.com</a></p>
+</div>
+
+
+</div>
+
+<div class="vue" id="vue-produits" hidden>
+<div class="bandeau">
+  <h1>Choisissez votre logiciel</h1>
+  <p>Un logiciel, un besoin. Un fichier, sans installation.</p>
+  <span class="sep"></span>
+</div>
+<div class="liste">
+  <div class="filtres" id="filtres"></div>
+  <div class="grille" id="produits-grille"></div>
+</div>
+</div>
+
+<div class="vue" id="vue-admin" hidden>
+<div class="entete"><h1>NEXORA : gestion des produits</h1><p>Ajoutez un produit ou activez un lien de paiement, puis téléchargez la nouvelle version du site (index.html).</p></div>
+  <div class="fiche">
+    <h2>Comment ajouter un produit</h2>
+    <ol class="etapes">
+      <li>Créez le produit sur votre compte Chariow (nom, prix, description, fichier).</li>
+      <li>Copiez son lien produit (par exemple https://hkhsopvx.mychariow.co/prd_xxxxx).</li>
+      <li>Remplissez le formulaire ci-dessous et cliquez sur <b>Ajouter à la liste</b>.</li>
+      <li>Cliquez sur <b>Télécharger index.html</b>, puis remplacez le fichier index.html du site par celui-ci.</li>
+    </ol>
+  </div>
+
+  <div class="fiche">
+    <h2>Nouveau produit</h2>
+    <p class="aide">Le lien Chariow se transforme tout seul en lien de paiement (…/checkout), comme pour les produits déjà en ligne.</p>
+    <div class="deux">
+      <div><label for="nom">Nom du produit</label><input id="nom" placeholder="Ex. Gestion des dépenses"></div>
+      <div><label for="prix">Prix (FCFA)</label><input id="prix" type="number" min="0" step="500" placeholder="Ex. 10000"></div>
+    </div>
+    <div class="deux">
+      <div><label for="categorie">Catégorie</label>
+        <select id="categorie"><option value="vente">Vente & caisse</option><option value="gestion">Gestion & finances</option><option value="equipe">Équipe & services</option></select></div>
+      <div><label for="lien">Lien produit Chariow</label><input id="lien" placeholder="https://hkhsopvx.mychariow.co/prd_xxxxx"></div>
+    </div>
+    <label for="description">Description (une ou deux phrases, en français)</label>
+    <textarea id="description" placeholder="Décrivez ce que fait le logiciel et ce qu'il apporte à l'entrepreneur."></textarea>
+    <button id="ajouter">Ajouter à la liste</button>
+    <p class="msg" id="msg-ajout"></p>
+  </div>
+
+  <div class="fiche">
+    <h2>Produits du site</h2>
+    <p class="aide">Vous pouvez aussi renseigner le lien Chariow ou le prix d'un produit « Bientôt disponible » : il deviendra disponible sur le site.</p>
+    <table>
+      <thead><tr><th>Produit</th><th>Prix</th><th>Lien Chariow</th><th>Statut</th><th></th></tr></thead>
+      <tbody id="liste"></tbody>
+    </table>
+    <button id="telecharger">Télécharger index.html</button>
+    <button class="secondaire" id="effacer-brouillon">Vider les modifications</button>
+    <p class="msg" id="msg-fichier"></p>
+  </div>
+</div>
+
+<footer>© NEXORA Digital · Lomé, Togo · WhatsApp +228 99 26 09 27</footer>
+
+<script>
+/*PRODUITS_DEBUT*/
+/*
+  PRODUITS NEXORA DIGITAL
+  Modifiez ce fichier (ou utilisez admin.html pour le générer) pour ajouter un produit.
+  lien : lien de paiement Chariow (se termine par /checkout). Lien vide = « Bientôt disponible ».
+  categorie : vente | gestion | equipe
+*/
+const PRODUITS = [
+  { nom: "Business Manager 2027 PRO", prix: "20 000 FCFA", lien: "https://hkhsopvx.mychariow.co/prd_qeh6ekiu/checkout", categorie: "gestion",
+    description: "Gestion complète de votre entreprise sur l'exercice 2027 : caisse, facturation, achats, stock, rapports et trésorerie, dans un seul fichier." },
+  { nom: "Suite commerce", prix: "16 000 FCFA", lien: "https://hkhsopvx.mychariow.co/prd_pgkq9xxe/checkout", categorie: "vente",
+    description: "Caisse, ventes, achats et stock pour votre commerce, dans un seul fichier HTML sans installation." },
+  { nom: "Caisse et ventes", prix: "10 000 FCFA", lien: "https://hkhsopvx.mychariow.co/prd_klqe6axs/checkout", categorie: "vente",
+    description: "Un logiciel de caisse simple pour enregistrer vos ventes du jour, encaisser et imprimer le ticket." },
+  { nom: "Gestion commerciale", prix: "16 000 FCFA", lien: "https://hkhsopvx.mychariow.co/prd_b5ish99n/checkout", categorie: "vente",
+    description: "Suivez vos clients, fournisseurs, produits et ventes, avec tableau de bord et exports Excel et PDF." },
+  { nom: "Gestion de stock", prix: "12 000 FCFA", lien: "https://hkhsopvx.mychariow.co/prd_gpll7h1h/checkout", categorie: "vente",
+    description: "Gérez vos articles, vos entrées et vos sorties, avec un seuil d'alerte pour savoir quand recommander." },
+  { nom: "Facturation et devis", prix: "7 000 FCFA", lien: "https://hkhsopvx.mychariow.co/prd_e7y8fk5b/checkout", categorie: "vente",
+    description: "Créez devis et factures numérotés, prêts à imprimer ou à exporter en PDF." },
+  { nom: "Budget et trésorerie", prix: "10 000 FCFA", lien: "https://hkhsopvx.mychariow.co/prd_mgb2smam/checkout", categorie: "gestion",
+    description: "Suivez vos entrées et sorties d'argent et votre solde, mois par mois." },
+  { nom: "Comptabilité", prix: "17 500 FCFA", lien: "https://hkhsopvx.mychariow.co/prd_2fur2nr7/checkout", categorie: "gestion",
+    description: "Tenez le journal de vos écritures en partie double, avec vos comptes et vos exports Excel." },
+  { nom: "Location et crédit", prix: "20 000 FCFA", lien: "https://hkhsopvx.mychariow.co/prd_493oi0ao/checkout", categorie: "vente",
+    description: "Suivez vos contrats de location et de vente à crédit, leurs paiements et leur solde." },
+  { nom: "Suivi des livraisons", prix: "8 000 FCFA", lien: "https://hkhsopvx.mychariow.co/prd_o3r9e01n/checkout", categorie: "vente",
+    description: "Enregistrez vos livraisons clients, avec le bon de livraison, l'adresse et le suivi de chaque envoi." },
+  { nom: "Suivi de projets", prix: "20 000 FCFA", lien: "", categorie: "gestion",
+    description: "Organisez vos projets en tâches, avec les responsables, les dates de début et les durées." },
+  { nom: "Suivi de chantier", prix: "20 000 FCFA", lien: "", categorie: "gestion",
+    description: "Suivez chaque chantier : son client, son budget, sa date de fin prévue et ses dépenses." },
+  { nom: "Paie et salaires", prix: "10 000 FCFA", lien: "", categorie: "equipe",
+    description: "Calculez les salaires de vos employés selon vos taux de cotisations, et imprimez le bulletin." },
+  { nom: "Pointage et présences", prix: "5 000 FCFA", lien: "", categorie: "equipe",
+    description: "Notez les présences de votre équipe jour après jour et consultez le bilan du mois." },
+  { nom: "Agenda et rendez-vous", prix: "6 500 FCFA", lien: "", categorie: "equipe",
+    description: "Notez vos rendez-vous avec vos clients, avec les rappels à envoyer pour les prochaines 48 heures." },
+  { nom: "Réservations et planning", prix: "15 000 FCFA", lien: "", categorie: "equipe",
+    description: "Gérez les réservations de vos salles, terrains ou tables, avec la date, l'heure et la durée." },
+  { nom: "Scolarité et paiements", prix: "15 000 FCFA", lien: "", categorie: "equipe",
+    description: "Suivez vos élèves, la grille des frais de scolarité, les paiements reçus et les relances." },
+  { nom: "Planning de publications", prix: "7 000 FCFA", lien: "", categorie: "equipe",
+    description: "Préparez vos publications pour les réseaux sociaux : date, heure, réseau, sujet et texte." },
+  { nom: "Gestion documentaire", prix: "10 000 FCFA", lien: "", categorie: "gestion",
+    description: "Classez les documents de votre entreprise par catégorie, avec date d'émission et date d'expiration." },
+  { nom: "Modèles de contrats", prix: "10 000 FCFA", lien: "", categorie: "gestion",
+    description: "Générez vos contrats et courriers à partir de modèles, en remplissant l'entreprise, le client, l'objet, le montant et la durée." },
+];
+/*PRODUITS_FIN*/
+  /*PRODUITS_CONTROLE*/
+  // Slogans qui s'écrivent tout seuls
+  const slogans = [
+    "Vos stocks, vos ventes, vos factures : enfin en ordre.",
+    "Un fichier. Zéro installation. Vos chiffres clairs.",
+    "Ne comptez plus sur vos doigts : comptez sur NEXORA.",
+    "Des outils pensés pour les entrepreneurs togolais."
+  ];
+  let si = 0, ci = 0, effacer = false;
+  const sl = document.getElementById("slogan");
+  function tape() {
+    const txt = slogans[si];
+    sl.innerHTML = txt.slice(0, ci) + '<span class="curseur"></span>';
+    if (!effacer && ci < txt.length) { ci++; setTimeout(tape, 55); }
+    else if (!effacer) { effacer = true; setTimeout(tape, 1800); }
+    else if (ci > 0) { ci--; setTimeout(tape, 25); }
+    else { effacer = false; si = (si + 1) % slogans.length; setTimeout(tape, 300); }
+  }
+  tape();
+
+  const categories = [
+    { k: "tous", l: "Tous" },
+    { k: "vente", l: "Vente & caisse" },
+    { k: "gestion", l: "Gestion & finances" },
+    { k: "equipe", l: "Équipe & services" }
+  ];
+
+  // Rideau : se lève à l'arrivée, puis se referme avant d'aller vers une autre page
+
+  let filtre = "tous";
+  const fbox = document.getElementById("filtres");
+  categories.forEach(c => {
+    const b = document.createElement("button");
+    b.textContent = c.l;
+    b.dataset.k = c.k;
+    b.onclick = () => { filtre = c.k; majFiltres(); afficher(); };
+    fbox.appendChild(b);
+  });
+  function majFiltres() { fbox.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.k === filtre)); }
+
+  const grille = document.getElementById("produits-grille");
+  let observateur = null;
+  function afficher() {
+    grille.innerHTML = "";
+    if (observateur) observateur.disconnect();
+    observateur = new IntersectionObserver(entrees => entrees.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("visible"); observateur.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    PRODUITS.filter(p => filtre === "tous" || p.categorie === filtre).forEach((p, i) => {
+      const carte = document.createElement("div");
+      carte.className = "carte";
+      carte.style.transitionDelay = (i * 0.04) + "s";
+      const dispo = !!p.lien;
+      carte.innerHTML =
+        '<span class="tag">' + (dispo ? "Disponible" : "Bientôt") + '</span>' +
+        '<h3></h3><div class="desc"></div>' +
+        '<div class="prix">' + (p.prix || "Prix à venir") + '</div>' +
+        '<a class="btn btn-vert" ' + (dispo ? 'href="' + p.lien + '" target="_blank" rel="noopener"' : '') + '>' +
+          (dispo ? 'Acheter' : 'Bientôt disponible') + '</a>';
+      carte.querySelector("h3").textContent = p.nom;
+      carte.querySelector(".desc").textContent = p.description;
+      if (!dispo) carte.querySelector("a").setAttribute("disabled", "");
+      // Effet 3D au survol
+      carte.addEventListener("mousemove", ev => {
+        const r = carte.getBoundingClientRect();
+        const x = (ev.clientX - r.left) / r.width - 0.5, y = (ev.clientY - r.top) / r.height - 0.5;
+        carte.style.transform = "translateY(-6px) rotateX(" + (-y * 8) + "deg) rotateY(" + (x * 8) + "deg)";
+      });
+      carte.addEventListener("mouseleave", () => { carte.style.transform = ""; });
+      grille.appendChild(carte);
+      observateur.observe(carte);
+    });
+    // Ondulation au clic sur Acheter
+    grille.querySelectorAll(".btn").forEach(b => b.addEventListener("click", ev => {
+      if (b.hasAttribute("disabled")) return;
+      const r = b.getBoundingClientRect(), o = document.createElement("span");
+      o.className = "onde";
+      o.style.width = o.style.height = Math.max(r.width, r.height) + "px";
+      o.style.left = (ev.clientX - r.left - Math.max(r.width, r.height) / 2) + "px";
+      o.style.top = (ev.clientY - r.top - Math.max(r.width, r.height) / 2) + "px";
+      b.appendChild(o);
+    }));
+  }
+  majFiltres();
+  afficher();
+
+  // Changement de vue avec rideau
+  const rideau = document.getElementById("rideau");
+  const vues = { accueil: document.getElementById("vue-accueil"), produits: document.getElementById("vue-produits"), admin: document.getElementById("vue-admin") };
+  let vueCourante = null;
+  function montre(nom) {
+    Object.keys(vues).forEach(k => vues[k].hidden = k !== nom);
+    document.getElementById("nav-accueil").hidden = nom !== "accueil";
+    document.getElementById("nav-produits").hidden = nom === "accueil";
+    vueCourante = nom;
+    window.scrollTo(0, 0);
+    if (nom === "produits" && typeof afficher === "function") afficher();
+  }
+  function change(nom) {
+    if (nom === vueCourante) return;
+    rideau.classList.remove("entree", "sortie");
+    void rideau.offsetWidth;
+    rideau.style.transformOrigin = "bottom";
+    rideau.classList.add("sortie");
+    setTimeout(() => {
+      montre(nom);
+      rideau.classList.remove("sortie");
+      void rideau.offsetWidth;
+      rideau.style.transformOrigin = "";
+      rideau.classList.add("entree");
+    }, 650);
+  }
+  function depuisHash() {
+    const h = location.hash.replace("#", "");
+    if (h === "produits" || h === "admin") change(h); else { if (vueCourante === null) montre("accueil"); else change("accueil"); }
+  }
+  document.querySelectorAll("a.vers-produits, a.retour, a.logo").forEach(l => l.addEventListener("click", ev => {
+    const cible = (l.getAttribute("href") || "").replace("#", "");
+    if (cible === "produits" || cible === "accueil") { ev.preventDefault(); try { history.replaceState(null, "", "#" + cible); } catch (e) { /* aperçu sans historique : on ignore */ } change(cible); }
+  }));
+  window.addEventListener("hashchange", depuisHash);
+  // Première vue : rideau qui se lève
+  rideau.classList.add("entree");
+  depuisHash();
+
+</script>
+<script>
+  const BASE_CHARIOW = "https://hkhsopvx.mychariow.co/";
+  const CLE = "nexora_admin_brouillon";
+  function lireBrouillon() { try { return JSON.parse(localStorage.getItem(CLE) || "null"); } catch (e) { return null; } }
+  const etat = lireBrouillon() || { produits: JSON.parse(JSON.stringify(PRODUITS)), modifies: [] };
+  const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) { /* stockage indisponible : modifications gardées le temps de la page */ } };
+  const $ = id => document.getElementById(id);
+  const nomCat = { vente: "Vente & caisse", gestion: "Gestion & finances", equipe: "Équipe & services" };
+
+  // Transforme un lien produit Chariow en lien de paiement
+  function lienPaiement(saisie) {
+    const s = (saisie || "").trim();
+    if (!s) return { ok: true, lien: "" };
+    const m = s.match(/^https:\/\/hkhsopvx\.mychariow\.co\/(prd_[a-z0-9]+)(\/checkout)?\/?$/i);
+    if (!m) return { ok: false, lien: "" };
+    return { ok: true, lien: BASE_CHARIOW + m[1] + "/checkout" };
+  }
+
+  function afficherListe() {
+    const corps = $("liste");
+    corps.innerHTML = "";
+    etat.produits.forEach((p, i) => {
+      const tr = document.createElement("tr");
+      if (p.nouveau) tr.className = "nouveau";
+      tr.innerHTML =
+        '<td></td>' +
+        '<td><input data-i="' + i + '" data-champ="prix" value="' + (p.prix || "").replace(/"/g, "&quot;") + '"></td>' +
+        '<td><input data-i="' + i + '" data-champ="lien" value="' + (p.lien || "").replace(/"/g, "&quot;") + '" placeholder="https://hkhsopvx.mychariow.co/prd_…"></td>' +
+        '<td><span class="badge ' + (p.lien ? "" : "non") + '">' + (p.lien ? "En ligne" : "Bientôt") + '</span></td>' +
+        '<td>' + (p.nouveau ? '<button class="retirer" data-retirer="' + i + '">Retirer</button>' : '') + '</td>';
+      tr.querySelector("td").textContent = p.nom + (p.nouveau ? " (nouveau)" : "") + " · " + nomCat[p.categorie];
+      corps.appendChild(tr);
+    });
+    corps.querySelectorAll("input").forEach(inp => inp.addEventListener("change", () => {
+      const p = etat.produits[+inp.dataset.i];
+      if (inp.dataset.champ === "lien") {
+        const r = lienPaiement(inp.value);
+        if (!r.ok) { $("msg-fichier").className = "msg ko"; $("msg-fichier").textContent = "Lien refusé pour « " + p.nom + " ». Il doit commencer par " + BASE_CHARIOW + "prd_…"; inp.value = p.lien || ""; return; }
+        p.lien = r.lien;
+      } else {
+        p.prix = inp.value.trim() ? inp.value.trim() + " FCFA" : "";
+      }
+      sauve(); afficherListe();
+    }));
+    corps.querySelectorAll("[data-retirer]").forEach(b => b.addEventListener("click", () => {
+      etat.produits.splice(+b.dataset.retirer, 1); sauve(); afficherListe();
+    }));
+  }
+
+  $("ajouter").addEventListener("click", () => {
+    const nom = $("nom").value.trim(), prix = $("prix").value.trim(), desc = $("description").value.trim();
+    const msg = $("msg-ajout");
+    if (!nom) { msg.className = "msg ko"; msg.textContent = "Indiquez le nom du produit."; return; }
+    if (etat.produits.some(p => p.nom.toLowerCase() === nom.toLowerCase())) { msg.className = "msg ko"; msg.textContent = "Ce nom existe déjà."; return; }
+    if (!desc) { msg.className = "msg ko"; msg.textContent = "Ajoutez une description."; return; }
+    const r = lienPaiement($("lien").value);
+    if (!r.ok) { msg.className = "msg ko"; msg.textContent = "Lien refusé. Il doit commencer par " + BASE_CHARIOW + "prd_…"; return; }
+    etat.produits.push({ nom: nom, prix: prix ? Number(prix).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ") + " FCFA" : "Prix à venir",
+      lien: r.lien, categorie: $("categorie").value, description: desc, nouveau: true });
+    sauve(); afficherListe();
+    ["nom", "prix", "lien", "description"].forEach(id => $(id).value = "");
+    msg.className = "msg ok"; msg.textContent = "Produit ajouté à la liste. Pensez à télécharger index.html.";
+  });
+
+  function contenuFichier() {
+    const lignes = etat.produits.map(p =>
+      "  { nom: " + JSON.stringify(p.nom) + ", prix: " + JSON.stringify(p.prix || "") + ", lien: " + JSON.stringify(p.lien || "") +
+      ", categorie: " + JSON.stringify(p.categorie) + ",\n    description: " + JSON.stringify(p.description) + " }");
+    const debut = "/*PRODUITS_" + "DEBUT*/", fin = "/*PRODUITS_" + "FIN*/";
+    const bloc = debut + "\nconst PRODUITS = [\n" + lignes.join(",\n") + "\n];\n" + fin;
+    const page = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    const motif = new RegExp("\\/\\*PRODUITS_" + "DEBUT\\*\\/[\\s\\S]*?\\/\\*PRODUITS_" + "FIN\\*\\/");
+    return page.replace(motif, () => bloc);
+  }
+
+  $("telecharger").addEventListener("click", () => {
+    const blob = new Blob([contenuFichier()], { type: "text/html;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "index.html"; a.click();
+    $("msg-fichier").className = "msg ok";
+    $("msg-fichier").textContent = "index.html téléchargé. Remplacez le fichier index.html du site, puis rechargez la page.";
+  });
+
+  $("effacer-brouillon").addEventListener("click", () => {
+    if (!confirm("Annuler toutes les modifications non téléchargées ?")) return;
+    try { localStorage.removeItem(CLE); } catch (e) {} location.reload();
+  });
+
+  afficherListe();
+</script>
+</body>
+</html>
