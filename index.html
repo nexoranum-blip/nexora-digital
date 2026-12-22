@@ -1,577 +1,551 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXORA Digital : des logiciels qui font le compte</title>
-<meta name="description" content="NEXORA Digital : logiciels de gestion simples pour entrepreneurs et PME au Togo. Caisse, facturation, stock, comptabilité, paie. Un fichier, sans installation.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXORA Digital — Simplifiez votre gestion.</title>
+<meta name="description" content="Découvrez les logiciels NEXORA Digital pour gérer vos ventes, votre stock, vos finances et vos projets. Des outils numériques accessibles aux entrepreneurs et PME.">
 <style>
-  :root { --vert:#0b6b4f; --vert2:#14a37a; --or:#ffb703; --rouge:#e63946; --fond:#f6f8f7; --texte:#17231e; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--texte); background:var(--fond); }
-  header { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid #e3e9e6; }
-  .nav { max-width:1100px; margin:auto; display:flex; align-items:center; justify-content:space-between; padding:14px 20px; }
-  .logo { font-weight:800; color:var(--vert); font-size:20px; letter-spacing:.5px; }
-  .logo span { color:var(--or); }
-  .nav a { color:var(--texte); text-decoration:none; margin-left:18px; font-weight:600; font-size:15px; }
-  .hero { background:linear-gradient(135deg,var(--vert),#0f8a66 60%,var(--vert2)); color:#fff; padding:90px 20px 100px; text-align:center; position:relative; overflow:hidden; }
-  .hero h1 { font-size:clamp(30px,5vw,52px); margin:0 0 14px; line-height:1.15; }
-  .hero .slogan { font-size:clamp(17px,2.5vw,22px); min-height:34px; opacity:.95; }
-  .curseur { display:inline-block; width:2px; background:#fff; margin-left:3px; animation:clign 1s steps(2) infinite; }
-  @keyframes clign { 50% { opacity:0; } }
-  .btn { display:inline-block; padding:14px 26px; border-radius:999px; font-weight:800; text-decoration:none; border:0; cursor:pointer; font-size:16px; transition:transform .15s, box-shadow .15s; }
-  .btn:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,.18); }
-  .btn-or { background:var(--or); color:#1b1b1b; margin-top:26px; }
-  .btn-vert { background:var(--vert); color:#fff; }
-  .btn[disabled] { background:#c9d3cf; color:#50605a; cursor:not-allowed; transform:none; box-shadow:none; }
-  .bulles span { position:absolute; bottom:-60px; width:26px; height:26px; background:rgba(255,255,255,.18); border-radius:50%; animation:monte 9s linear infinite; }
-  @keyframes monte { to { transform:translateY(-120vh); opacity:0; } }
-  section { max-width:1100px; margin:auto; padding:70px 20px; }
-  h2 { font-size:clamp(24px,3.5vw,34px); margin:0 0 10px; color:var(--vert); }
-  .intro { color:#405049; max-width:680px; margin-bottom:30px; font-size:17px; }
-  .vision { background:#fff; border-radius:18px; padding:40px; display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; box-shadow:0 6px 24px rgba(0,0,0,.05); }
-  .vision p { font-size:17px; line-height:1.6; margin:0 0 12px; }
-  .video { background:#0f1d18; color:#fff; border-radius:14px; aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; padding:20px; }
-  .video video { width:100%; height:100%; border-radius:14px; }
-  .video .play { width:64px; height:64px; border-radius:50%; background:var(--or); color:#1b1b1b; display:flex; align-items:center; justify-content:center; font-size:26px; margin-bottom:12px; }
-  .filtres { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 24px; }
-  .filtres button { border:1px solid #cfd9d4; background:#fff; padding:8px 14px; border-radius:999px; cursor:pointer; font-weight:600; font-size:14px; }
-  .filtres button.on { background:var(--vert); color:#fff; border-color:var(--vert); }
-  .grille { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px; }
-  .carte { background:#fff; border-radius:16px; padding:22px; box-shadow:0 4px 14px rgba(0,0,0,.05); display:flex; flex-direction:column; transition:transform .2s, box-shadow .2s; animation:apparait .5s ease both; }
-  .carte:hover { transform:translateY(-4px); box-shadow:0 12px 28px rgba(0,0,0,.1); }
-  @keyframes apparait { from { opacity:0; transform:translateY(12px); } }
-  .carte h3 { margin:0 0 8px; font-size:19px; }
-  .carte .desc { color:#4b5d55; font-size:15px; line-height:1.5; flex:1; }
-  .prix { font-weight:800; font-size:20px; color:var(--rouge); margin:14px 0; }
-  .prix small { display:block; font-size:13px; color:#6a7a73; font-weight:600; }
-  .carte .btn { text-align:center; }
-  .tag { display:inline-block; background:#eaf6f1; color:var(--vert); font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px; align-self:flex-start; }
-  .pourquoi { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
-  .pourquoi div { background:#fff; border-radius:14px; padding:22px; }
-  .pourquoi b { font-size:17px; color:var(--vert); }
-  .final { background:var(--texte); color:#fff; text-align:center; border-radius:20px; padding:50px 24px; margin:0 20px 40px; }
-  .final h2 { color:#fff; }
-  footer { text-align:center; color:#6a7a73; font-size:14px; padding:30px 20px 50px; }
+:root{--dark:#092e27;--deep:#05211c;--green:#087d59;--mint:#d4f5e5;--gold:#e9c46e;--bg:#f4f7f5;--ink:#18332c;--muted:#61736c;--line:#dce7e1;--white:#fff}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.55}h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}button,a,input,select,textarea{outline-offset:4px}button:focus-visible,a:focus-visible{outline:2px solid #d49b11}.wrap{width:min(1240px,calc(100% - 64px));margin:auto}.top{background:white;position:sticky;z-index:20;top:0;border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{display:flex;gap:12px;align-items:center;font-weight:850;font-size:22px;letter-spacing:-1px}.brandmark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--dark);font-size:25px;font-weight:900;color:#b9f5d8;letter-spacing:-3px;padding-right:3px}.logo small{font-size:11px;letter-spacing:2.4px;display:block;line-height:1;color:var(--green);font-weight:700}nav{display:flex;gap:28px;align-items:center;font-weight:650;font-size:14px;color:#43534d}nav a:hover{color:var(--green)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:9px;padding:12px 20px;font-weight:750;line-height:1.3;transition:transform .2s,background .2s;white-space:normal}.primary{background:var(--green);color:#fff}.primary:hover{background:#076648;transform:translateY(-2px)}.light{background:#fff;color:var(--dark)}.outline{background:transparent;border:1px solid #c8d9cf;color:var(--dark)}.outline:hover{background:#e9f5ed}.darkoutline{background:transparent;border:1px solid #ffffff65;color:white}.btn[disabled]{opacity:.5;cursor:default;transform:none}.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--deep);color:#fff;min-height:570px;display:grid;align-items:center}.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:.82}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(92deg,#05211cf5 3%,#08382cd6 45%,#07382b68 100%);z-index:-2}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 85% 16%,#38c38d3b,transparent 35%)}.hero-grid{padding:85px 0;display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}.eyebrow{color:#9fedc1;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:2px;display:flex;align-items:center;gap:9px}.eyebrow:before{content:"";width:25px;height:2px;background:currentColor}.hero h1{font-size:clamp(44px,5.3vw,76px);letter-spacing:-3.8px;line-height:1.03;margin:20px 0 24px;font-weight:800}.hero h1 em{font-style:normal;color:#a5edc8}.hero p{font-size:19px;color:#d6e4de;max-width:560px;line-height:1.7}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.hero .primary{background:#b8f7d0;color:#0c3928}.hero .primary:hover{background:white}.hero-note{display:flex;gap:20px;flex-wrap:wrap;color:#b9d4c6;font-size:12px;margin-top:24px}.hero-visual{min-width:0;animation:floatin 1s ease both}.hero-visual .mini{transform:rotate(-2deg);box-shadow:0 34px 85px #001910a0;border:7px solid #ffffff40}.hero-visual .mini .mini-shell{min-height:315px}.hero-visual .disclaimer{color:#d2dfd7;text-align:center;margin-top:18px;font-size:12px}.mini{background:white;border-radius:14px;color:var(--ink);overflow:hidden;border:1px solid #d1dfd5;box-shadow:0 5px 16px #112c1e0c;text-align:left;font-size:11px}.mini-header{height:29px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e4ece7;padding:0 10px;white-space:nowrap;gap:10px;font-size:9px}.dots{display:flex;gap:4px}.dots i{display:block;width:6px;height:6px;border-radius:50%;background:#a3bdb0}.mini-header strong{overflow:hidden;text-overflow:ellipsis}.mini-shell{display:grid;grid-template-columns:25% 75%;min-height:195px}.mini-sidebar{padding:14px 8px;background:#10372e;color:#c5e2d2}.mini-sidebar b{display:block;font-size:10px;color:#fff;margin:0 0 14px}.mini-sidebar span{display:block;margin:8px 0;padding:5px;border-radius:4px;font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini-sidebar span:first-of-type{background:#2b7358;color:white}.mini-main{background:#f4f7f5;padding:12px;min-width:0}.mini-title{font-size:14px;font-weight:800;line-height:1.15;margin:0 0 10px}.mini-title small{display:block;color:#83958a;font-size:8px;font-weight:500;margin-top:3px}.mini-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.mini-kpi{background:#fff;border:1px solid #e3eae5;border-radius:5px;padding:7px;min-width:0}.mini-kpi small{display:block;font-size:8px;color:#687a70;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini-kpi b{font-size:16px;color:#0c6847;display:block}.mini-table{margin-top:9px;background:#fff;border-radius:5px;border:1px solid #e2ebe6;padding:6px}.mini-table div{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:5px;align-items:center;padding:5px 1px;border-bottom:1px solid #eef2ef;color:#687c70;font-size:8px}.mini-table div:last-child{border:0}.mini-table b{font-size:8px;color:#244437;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini-pill{background:#d9f2e4;color:#1a7650;border-radius:4px;padding:2px 3px;text-align:center}.mini-chart{height:76px;background:#fff;border:1px solid #e3eae5;border-radius:6px;display:flex;align-items:flex-end;gap:6px;padding:8px;margin-top:9px}.mini-chart i{flex:1;background:#67c59a;border-radius:3px 3px 0 0}.mini-chart i:nth-child(2n){background:#16805d}.mini-caption{padding:5px 9px;background:#fff;color:#697970;font-size:9px;border-top:1px solid #e3ebe5}.hero-visual .mini-header{height:39px;font-size:13px}.hero-visual .mini-main{padding:23px}.hero-visual .mini-sidebar{padding:20px 12px}.hero-visual .mini-sidebar b,.hero-visual .mini-title{font-size:17px}.hero-visual .mini-sidebar span{font-size:11px}.hero-visual .mini-kpi{padding:10px}.hero-visual .mini-kpi b{font-size:25px}.hero-visual .mini-kpi small,.hero-visual .mini-table div,.hero-visual .mini-table b{font-size:11px}.hero-visual .mini-chart{height:105px}.trust{background:white;border-bottom:1px solid var(--line)}.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:25px 0;gap:20px}.trust-item{display:flex;gap:11px;align-items:center;font-size:13px}.trust-symbol{width:36px;height:36px;border-radius:10px;background:#e4f5eb;display:grid;place-items:center;color:var(--green);font-size:18px;font-weight:800;flex-shrink:0}.trust-item strong{display:block}.trust-item small{color:var(--muted)}section{padding:76px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.section-head h2,.why h2{font-size:clamp(28px,4vw,44px);line-height:1.1;letter-spacing:-1.6px}.section-head p{max-width:525px;color:var(--muted);margin-top:12px}.filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:25px}.filter{border:1px solid var(--line);background:white;color:#4f6359;padding:9px 16px;font-weight:680;border-radius:100px;font-size:13px}.filter.active{background:var(--dark);color:#fff;border-color:var(--dark)}.search{margin-left:auto;display:flex;gap:6px;align-items:center;background:white;border:1px solid var(--line);border-radius:10px;padding:7px 11px;width:275px}.search input{border:none;outline:none;width:100%;background:none;font-size:13px}.count{font-size:13px;color:var(--muted);margin-bottom:15px}.catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.product{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}.product:hover{transform:translateY(-5px);box-shadow:0 14px 28px #183a2612}.visual{background:linear-gradient(145deg,#d9ede4,#ecf6f0);padding:20px 20px 0;min-height:220px;position:relative;overflow:hidden}.visual[data-cat="vente"]{background:linear-gradient(135deg,#d5e5d8,#f2f5e7)}.visual[data-cat="equipe"]{background:linear-gradient(135deg,#d9e4ed,#edf2f7)}.visual .mini{cursor:zoom-in}.visual img{display:block;width:100%;height:200px;object-fit:contain;background:#fff;border-radius:10px 10px 0 0}.product-body{padding:20px;display:flex;flex:1;flex-direction:column}.status{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:13px}.available{color:#0a7951;display:flex;align-items:center;gap:5px}.available:before{content:"";width:7px;height:7px;border-radius:50%;background:#1b9b68}.soon{color:#8b6b30}.product h3{font-size:21px;letter-spacing:-.6px;line-height:1.2;margin-bottom:9px}.product p{font-size:14px;color:#5d7164;line-height:1.55;margin-bottom:16px}.chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:20px}.chips span{font-size:11px;background:#f0f5f1;color:#526b5d;border-radius:6px;padding:4px 7px}.purchase{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:17px;margin-top:auto}.price{font-weight:800;line-height:1.05;font-size:21px;letter-spacing:-.5px;color:#193c2b}.price small{font-size:11px;font-weight:650;letter-spacing:0;color:var(--muted);display:block;margin-bottom:5px}.purchase .btn{font-size:13px;padding:10px 12px}.empty{grid-column:1/-1;padding:45px;text-align:center;color:var(--muted);background:#fff;border-radius:14px}.why{background:#e7f1eb}.why-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:62px;align-items:start}.why p{margin-top:16px;color:var(--muted);font-size:16px}.steps{display:grid;gap:15px}.step{padding:20px 22px;background:#fff;border:1px solid #d8e7dc;border-radius:12px;display:flex;gap:18px;align-items:center}.step-num{display:grid;place-items:center;width:40px;height:44px;background:var(--mint);color:var(--green);border-radius:9px;font-size:20px;font-weight:800;flex-shrink:0}.step p{margin:5px 0;font-size:13px}.faq{max-width:830px;margin:auto}.faq h2{text-align:center;font-size:36px;letter-spacing:-1px;margin-bottom:30px}.faq details{background:white;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:16px 20px}.faq summary{cursor:pointer;font-weight:720}.faq details p{margin-top:12px;color:var(--muted)}.contact{background:var(--dark);color:white;display:flex;align-items:center;justify-content:space-between;gap:22px;border-radius:18px;padding:45px;margin-bottom:55px}.contact h2{font-size:32px;line-height:1.1;letter-spacing:-1px}.contact p{color:#d0e3d6;margin-top:8px}.contact .actions{margin:0}footer{border-top:1px solid var(--line);background:white;padding:32px 0;color:var(--muted);font-size:13px}.footer-grid{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.footer-grid a:hover{text-decoration:underline}dialog{padding:0;border:0;border-radius:18px;max-height:90vh;width:min(1000px,calc(100% - 30px));max-width:none;color:var(--ink);overflow:auto;box-shadow:0 20px 80px #0b27285e}dialog::backdrop{background:#092e27b5;backdrop-filter:blur(4px)}.close{position:sticky;top:13px;float:right;z-index:4;background:white;border:1px solid var(--line);border-radius:50%;width:39px;height:39px;font-size:24px;line-height:1;margin:13px}.detail{padding:35px;clear:both;padding-top:0}.detail-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:30px}.detail h2{font-size:32px;line-height:1.12;letter-spacing:-1.3px;margin:10px 0 12px}.detail-desc{color:var(--muted);margin:10px 0 20px}.detail h3{font-size:17px;margin:18px 0 10px}.detail ul{padding:0;list-style:none;margin:0}.detail li{padding:7px 0;display:flex;gap:9px;align-items:flex-start;color:#43564b}.detail li:before{content:"✓";font-weight:800;color:var(--green)}.detail .purchase{margin:20px 0}.detail .visual{border-radius:12px;padding:20px}.detail .visual .mini-shell{min-height:260px}.detail .mini-title{font-size:17px}.detail .mini-kpi b{font-size:20px}.gallery-tabs{display:flex;gap:7px;margin:12px 0;flex-wrap:wrap}.gallery-tabs button{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:7px;color:var(--muted);font-size:12px}.gallery-tabs button.active{background:var(--dark);color:#fff}.gallery-image{width:100%;max-height:420px;object-fit:contain;border-radius:8px;display:block;background:white}.notice{padding:12px;background:#eef5ee;color:#51685a;border-radius:8px;font-size:12px;margin-top:13px}.detail-foot{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}#admin[hidden],#public[hidden]{display:none!important}#admin{padding:45px 0}#admin h1{font-size:32px;margin-bottom:12px}.admin-panel{background:white;border:1px solid var(--line);padding:24px;border-radius:14px;margin:20px 0}.admin-panel h2{font-size:21px;margin-bottom:10px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.admin-panel label{display:block;margin-bottom:4px;font-weight:650}.admin-panel input,.admin-panel textarea,.admin-panel select{width:100%;border:1px solid #c6d8cb;padding:10px;border-radius:7px;background:white}.admin-panel textarea{min-height:88px;resize:vertical}.admin-list{display:grid;gap:8px}.admin-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:8px}.admin-row small{color:var(--muted)}.admin-row .btn{padding:7px 12px;font-size:12px}.admin-message{margin-top:10px;color:var(--green)}.admin-message.error{color:#aa2936}.mobile-only{display:none}@keyframes floatin{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}@media(max-width:1000px){.wrap{width:calc(100% - 40px)}.hero-grid{gap:32px}.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:54px}.trust-grid{grid-template-columns:repeat(2,1fr)}.nav nav{gap:14px}.why-grid{gap:30px}}@media(max-width:720px){.wrap{width:calc(100% - 28px)}.top .nav{height:64px}.nav nav{display:none}.nav .btn{font-size:12px;padding:9px}.logo{font-size:19px}.brandmark{width:34px;height:34px}.hero-grid{grid-template-columns:1fr;padding:55px 0;gap:26px}.hero h1{font-size:45px;letter-spacing:-2px}.hero p{font-size:16px}.hero-visual .mini{transform:none}.hero-visual .mini-shell{min-height:250px}.hero-visual .mini-sidebar{padding:10px 6px}.hero-visual .mini-main{padding:12px}.trust-grid{gap:12px}.trust-item small{display:none}.trust-item{font-size:12px}.trust-symbol{width:29px;height:29px}.catalog{grid-template-columns:1fr}.section-head{display:block}.search{margin-left:0;width:100%;margin-top:5px}section{padding:48px 0}.why-grid,.detail-grid,.admin-grid{grid-template-columns:1fr}.contact{flex-direction:column;align-items:flex-start;padding:27px}.contact h2{font-size:26px}.detail{padding:20px;padding-top:0}.detail .visual{padding:10px}.detail h2{font-size:27px}.admin-row{grid-template-columns:1fr auto}.admin-row small{grid-column:1/-1}.hero-visual .mini .mini-main{min-width:0}.mobile-only{display:block}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.card-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.card-actions .btn{padding:8px 10px;font-size:12px}.hero-visual>img{width:100%;border-radius:14px;display:block;object-fit:contain;background:#fff}
+html{scroll-behavior:auto}body{background:#f7f9f7}.page-view[hidden]{display:none!important}.page-view{min-height:65vh;animation:page-in .42s ease both}@keyframes page-in{from{opacity:.15;transform:translateY(12px)}to{opacity:1;transform:none}}.nav nav{gap:22px}.nav nav a{position:relative;padding:26px 0 25px;white-space:nowrap}.nav nav a[aria-current="page"]{color:var(--green)}.nav nav a[aria-current="page"]:after{content:"";height:3px;position:absolute;left:0;right:0;bottom:0;background:var(--green);border-radius:2px}.menu-toggle{display:none}.hero-grid{padding:86px 0 78px}.hero h1{font-size:clamp(44px,5vw,72px);letter-spacing:-3px}.hero p{max-width:600px}.section-kicker{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);font-weight:850;margin-bottom:13px}.split-story{display:grid;grid-template-columns:1.08fr .92fr;gap:55px;align-items:center}.split-story h2,.closing h2,.contact-form-wrap h2{font-size:clamp(29px,4vw,45px);line-height:1.1;letter-spacing:-1.6px}.split-story p{font-size:16px;color:var(--muted);margin-top:17px;line-height:1.75}.textlink{display:inline-block;font-weight:750;color:var(--green);margin-top:15px}.textlink:hover{text-decoration:underline}.mission-panel{background:linear-gradient(140deg,#0d4435,#092d27);color:#fff;padding:36px;border-radius:15px;box-shadow:0 16px 35px #123e251a;position:relative;overflow:hidden}.mission-panel:after{content:"";position:absolute;right:-110px;top:-110px;width:260px;height:260px;border-radius:50%;border:35px solid #ffffff08;pointer-events:none}.mission-quote{font-size:clamp(25px,3.1vw,42px);font-weight:750;line-height:1.15;letter-spacing:-1.5px;position:relative;z-index:1}.mission-path{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;margin-top:33px;align-items:center}.mission-path div{border:1px solid #aacdbc39;padding:12px 8px;border-radius:8px;background:#ffffff08;min-width:0}.mission-path b,.mission-path small{display:block}.mission-path b{font-size:13px;color:#a8e9c4}.mission-path small{font-size:10px;color:#d7e5dc;margin-top:5px;line-height:1.3}.mission-path>span{color:#9dd9b7}.home-solutions{background:#edf3ef}.solution-grid,.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.solution-card{display:flex;flex-direction:column;align-items:flex-start;border-radius:15px;border:1px solid var(--line);background:white;padding:28px;box-shadow:0 4px 14px #16372b08;transition:transform .2s,box-shadow .2s}.solution-card:hover{transform:translateY(-3px);box-shadow:0 15px 28px #17372a12}.solution-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#e2f3e8;color:var(--green);font-size:27px;font-weight:800;margin-bottom:20px}.solution-card h3{font-size:23px;line-height:1.15;letter-spacing:-.4px;margin-bottom:10px}.solution-card p{color:var(--muted);line-height:1.6;margin-bottom:20px}.solution-card .textlink,.solution-card .btn{margin-top:auto}.solution-card ul{padding-left:20px;margin:0 0 20px;color:#466353;line-height:1.8;font-size:14px}.featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.featured-card{display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0;transition:transform .2s}.featured-card:hover{transform:translateY(-4px)}.featured-card .mini{width:100%;margin-bottom:16px}.featured-card h3{font-size:19px;line-height:1.2;margin:4px 0 8px}.featured-card p{font-size:14px;color:var(--muted);margin-bottom:12px}.featured-card .price{margin-top:auto}.featured-card .textlink{font-size:14px}.home-principles{background:#0b2f27;color:#fff}.home-principles .section-kicker{color:#b6f1d0}.principle-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.principle-grid>div{border:1px solid var(--line);padding:24px;background:white;border-radius:12px}.home-principles .principle-grid>div{background:#ffffff0b;border-color:#ffffff2c}.principle-grid h3{font-size:20px;margin-bottom:10px}.principle-grid p{color:var(--muted);font-size:14px}.home-principles .principle-grid p{color:#c3d9cb}.closing{display:flex;justify-content:space-between;align-items:center;gap:30px}.closing p{color:var(--muted);margin-top:12px}.page-banner{background:radial-gradient(circle at 85% 15%,#245e46 0,transparent 35%),linear-gradient(120deg,#0a3025,#09241d);color:white;padding:52px 0 72px;position:relative;overflow:hidden}.page-banner:after{position:absolute;content:"";width:370px;height:370px;right:-130px;bottom:-250px;border:45px solid #8bcea715;border-radius:50%;pointer-events:none}.page-banner.compact{padding:37px 0 48px}.breadcrumb{color:#c6dfd0;font-size:13px;display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}.breadcrumb a:hover{text-decoration:underline}.page-banner h1{font-size:clamp(37px,5vw,65px);letter-spacing:-2.5px;line-height:1.1;max-width:900px}.page-banner.compact h1{font-size:clamp(32px,4vw,52px)}.page-banner p{font-size:18px;line-height:1.65;max-width:740px;color:#cfe1d8;margin-top:16px}.page-banner+#produits{padding-top:45px}.detail-page{padding-top:28px}.detail-page .detail{background:white;border:1px solid var(--line);border-radius:16px;margin-top:20px;padding:30px}.detail-page .detail-grid{grid-template-columns:1.1fr .9fr;gap:35px}.detail-page .detail .mini-shell{min-height:300px}.related-strip{margin-top:50px}.related-strip h2{font-size:27px;margin-bottom:20px}.contact-form-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start;padding-top:0}.contact-form-wrap p{margin-top:12px;color:var(--muted)}.contact-form-wrap form{display:grid;gap:8px;background:white;border:1px solid var(--line);border-radius:15px;padding:25px}.contact-form-wrap label{font-weight:650;font-size:14px}.contact-form-wrap input,.contact-form-wrap select,.contact-form-wrap textarea{width:100%;padding:11px;border:1px solid #cad9cf;border-radius:7px;background:#fff;margin-bottom:6px;color:var(--ink)}.contact-form-wrap textarea{min-height:125px;resize:vertical}.contact-form-wrap button{justify-self:start}.footer-grid{gap:20px}.footer-nav{display:flex;gap:15px;flex-wrap:wrap}.footer-bottom{border-top:1px solid var(--line);margin-top:22px;padding-top:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.hero .hero-visual .mini{rotate:0deg}.page-view .hero video{object-fit:cover}.page-view .hero video[paused]{opacity:.35}
+@media(max-width:1140px){.nav nav{gap:13px;font-size:13px}.nav .nav-contact{display:none}.mission-panel{padding:25px}.mission-path{gap:5px}.principle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.nav nav{display:none;position:absolute;top:64px;left:0;right:0;background:white;border-bottom:1px solid var(--line);padding:8px 18px;box-shadow:0 10px 20px #19392a12;flex-direction:column;align-items:stretch;gap:0}.nav nav.open{display:flex}.nav nav a{padding:13px 10px}.nav nav a[aria-current="page"]{background:#e8f5ec;border-radius:6px}.nav nav a[aria-current="page"]:after{display:none}.menu-toggle{display:inline-flex}.nav .nav-contact{display:none}.split-story,.solution-grid,.contact-grid,.featured-grid,.contact-form-wrap,.detail-page .detail-grid{grid-template-columns:1fr}.split-story{gap:25px}.mission-path{grid-template-columns:1fr;gap:8px}.mission-path>span{display:none}.mission-path div{padding:10px 14px}.mission-path small{font-size:12px}.principle-grid{grid-template-columns:1fr 1fr;gap:10px}.principle-grid>div{padding:15px}.principle-grid h3{font-size:17px}.principle-grid p{font-size:13px}.closing{flex-direction:column;align-items:flex-start;gap:18px}.page-banner{padding:33px 0 43px}.page-banner h1{letter-spacing:-1.4px}.page-banner p{font-size:16px}.hero-grid{padding:55px 0}.detail-page .detail{padding:15px}.detail-page .detail .mini-shell{min-height:230px}.contact-form-wrap{gap:20px}.footer-grid{align-items:flex-start;flex-direction:column}}
 
-  .hero { min-height:520px; display:flex; align-items:center; justify-content:center; }
-  .fond-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
-  .hero .fond { z-index:0; }
-  .fond-video { z-index:1; }
-  .voile { z-index:2; }
-  .contenu { z-index:3; }
-  .hero .fond { position:absolute; inset:0; width:100%; height:100%; }
-  .voile { position:absolute; inset:0; background:linear-gradient(90deg,rgba(6,40,30,.85),rgba(6,40,30,.4)); }
-  .contenu { position:relative; max-width:760px; text-align:left; padding:0 10px; }
-  .hero h1 { font-size:clamp(32px,5vw,56px); }
-  .sous { font-size:clamp(16px,2vw,19px); opacity:.92; max-width:600px; margin:18px 0 0; }
-  .barre { transform-box:fill-box; transform-origin:bottom; animation:monte-barre 4s ease-in-out infinite alternate; }
-  @keyframes monte-barre { from { transform:scaleY(.3); } to { transform:scaleY(1); } }
-  .courbe { stroke-dasharray:1400; stroke-dashoffset:1400; animation:trace 6s ease-in-out infinite alternate; }
-  @keyframes trace { to { stroke-dashoffset:0; } }
-  .piece { animation:flotte 5s ease-in-out infinite alternate; }
-  @keyframes flotte { to { transform:translateY(-18px); } }
-  .grille-anim { animation:defile 20s linear infinite; }
-  @keyframes defile { to { transform:translateX(120px); } }
-  @media (max-width:760px) { .vision { grid-template-columns:1fr; padding:26px; } .nav a { display:none; } }
-  :root { --vert:#0b6b4f; --vert2:#14a37a; --or:#ffb703; --rouge:#e63946; --fond:#f6f8f7; --texte:#17231e; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--texte); background:var(--fond); overflow-x:hidden; }
-  header { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid #e3e9e6; }
-  .nav { max-width:1100px; margin:auto; display:flex; align-items:center; justify-content:space-between; padding:14px 20px; }
-  .logo { font-weight:800; color:var(--vert); font-size:20px; letter-spacing:.5px; text-decoration:none; }
-  .logo span { color:var(--or); }
-  .nav a.retour { color:var(--texte); text-decoration:none; font-weight:600; font-size:15px; }
-
-  /* Bandeau d'entrée animé */
-  .bandeau { position:relative; overflow:hidden; color:#fff; text-align:center; padding:70px 20px 80px;
-    background:linear-gradient(135deg,var(--vert),#0f8a66 60%,var(--vert2)); }
-  .bandeau::before { content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);
-    background-size:60px 60px; animation:defile 18s linear infinite; }
-  .bandeau > * { position:relative; }
-  .bandeau h1 { font-size:clamp(30px,5vw,50px); margin:0 0 12px; }
-  .bandeau p { margin:0; font-size:18px; opacity:.95; }
-  .bandeau .sep { display:inline-block; width:90px; height:4px; border-radius:4px; background:var(--or); margin-top:18px; transform-origin:left; animation:ligne 1s .3s ease both; }
-  @keyframes defile { to { background-position:60px 60px; } }
-  @keyframes ligne { from { transform:scaleX(0); } }
-
-  .liste { max-width:1100px; margin:auto; padding:50px 20px 70px; }
-  .filtres { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 24px; }
-  .filtres button { border:1px solid #cfd9d4; background:#fff; padding:8px 14px; border-radius:999px; cursor:pointer; font-weight:600; font-size:14px; transition:transform .15s, background .2s; }
-  .filtres button:hover { transform:translateY(-2px); }
-  .filtres button.on { background:var(--vert); color:#fff; border-color:var(--vert); }
-  .grille { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:22px; perspective:900px; }
-
-  /* Cartes : apparition en cascade et effet 3D au survol */
-  .carte { background:#fff; border-radius:16px; padding:22px; box-shadow:0 4px 14px rgba(0,0,0,.06); display:flex; flex-direction:column; position:relative; overflow:hidden;
-    opacity:0; transform:translateY(40px) rotateX(12deg); transition:transform .25s ease, box-shadow .25s ease, opacity .6s ease; transform-style:preserve-3d; }
-  .carte.visible { opacity:1; transform:translateY(0) rotateX(0); }
-  .carte::after { content:""; position:absolute; top:-50%; left:-60%; width:40%; height:200%; background:linear-gradient(115deg,transparent,rgba(255,255,255,.55),transparent); transform:rotate(20deg); pointer-events:none; }
-  .carte.visible:hover::after { animation:reflet .9s ease; }
-  @keyframes reflet { from { left:-60%; } to { left:130%; } }
-  .carte:hover { box-shadow:0 16px 32px rgba(0,0,0,.14); }
-  .carte h3 { margin:0 0 8px; font-size:19px; }
-  .carte .desc { color:#4b5d55; font-size:15px; line-height:1.5; flex:1; }
-  .prix { font-weight:800; font-size:20px; color:var(--rouge); margin:14px 0; }
-  .tag { display:inline-block; background:#eaf6f1; color:var(--vert); font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px; align-self:flex-start; }
-  .btn { display:inline-block; padding:12px 22px; border-radius:999px; font-weight:800; text-decoration:none; border:0; cursor:pointer; font-size:16px; position:relative; overflow:hidden; text-align:center; transition:transform .15s, box-shadow .15s; }
-  .btn:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,.18); }
-  .btn-vert { background:var(--vert); color:#fff; }
-  .btn-or { background:var(--or); color:#1b1b1b; }
-  .btn[disabled] { background:#c9d3cf; color:#50605a; cursor:not-allowed; transform:none; box-shadow:none; }
-  .btn .onde { position:absolute; border-radius:50%; background:rgba(255,255,255,.5); transform:scale(0); animation:onde .6s ease-out forwards; pointer-events:none; }
-  @keyframes onde { to { transform:scale(4); opacity:0; } }
-
-  /* Rideau de transition */
-  .rideau { position:fixed; inset:0; z-index:100; pointer-events:none; background:linear-gradient(135deg,var(--vert),var(--vert2)); transform:scaleY(0); transform-origin:bottom; }
-  .rideau.sortie { pointer-events:all; animation:monte-rideau .6s cubic-bezier(.7,0,.2,1) forwards; }
-  .rideau.entree { transform:scaleY(1); transform-origin:top; animation:descend-rideau .7s cubic-bezier(.7,0,.2,1) forwards; }
-  .rideau .marque { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:clamp(26px,5vw,44px); opacity:0; }
-  .rideau.sortie .marque { animation:apparait-marque .5s .25s forwards; }
-  @keyframes monte-rideau { from { transform:scaleY(0); } to { transform:scaleY(1); } }
-  @keyframes descend-rideau { from { transform:scaleY(1); } to { transform:scaleY(0); transform-origin:top; } }
-  @keyframes apparait-marque { to { opacity:1; } }
-  .marque span { color:var(--or); margin-left:8px; }
-
-  footer { text-align:center; color:#6a7a73; font-size:14px; padding:30px 20px 50px; }
-  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
-
-  #vue-admin { max-width:1100px; margin:0 auto; padding:24px 20px 60px; }
-  #vue-admin .entete { background:var(--vert); color:#fff; padding:18px 24px; margin:0 -20px 24px; }
-  #vue-admin .entete h1 { margin:0; font-size:22px; }
-  #vue-admin .entete p { margin:6px 0 0; font-size:14px; opacity:.9; }
-  #vue-admin .fiche { background:#fff; border-radius:14px; padding:22px; margin-bottom:22px; box-shadow:0 4px 14px rgba(0,0,0,.05); }
-  #vue-admin h2 { margin:0 0 6px; font-size:19px; color:var(--vert); }
-  #vue-admin .aide { color:#4b5d55; font-size:14px; margin:0 0 14px; line-height:1.5; }
-  #vue-admin .etapes { margin:0 0 6px; padding-left:20px; font-size:14px; line-height:1.7; }
-  #vue-admin label { display:block; font-weight:600; font-size:14px; margin:12px 0 4px; }
-  #vue-admin input, #vue-admin select, #vue-admin textarea { width:100%; padding:10px 12px; border:1px solid #cfd9d4; border-radius:8px; font:inherit; font-size:15px; }
-  #vue-admin textarea { min-height:80px; resize:vertical; }
-  #vue-admin .deux { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-  #vue-admin .msg { font-size:14px; margin:10px 0 0; min-height:18px; }
-  #vue-admin .msg.ko { color:#c1121f; font-weight:600; }
-  #vue-admin .msg.ok { color:var(--vert); font-weight:600; }
-  #vue-admin button { background:var(--vert); color:#fff; border:0; border-radius:999px; padding:11px 20px; font-weight:700; font-size:15px; cursor:pointer; margin-top:14px; }
-  #vue-admin button.secondaire { background:#fff; color:var(--vert); border:1px solid var(--vert); }
-  #vue-admin table { width:100%; border-collapse:collapse; font-size:14px; }
-  #vue-admin th, #vue-admin td { text-align:left; padding:8px 6px; border-bottom:1px solid #e3e9e6; vertical-align:middle; }
-  #vue-admin th { color:#4b5d55; font-weight:700; }
-  #vue-admin td input { padding:7px 9px; font-size:14px; }
-  #vue-admin .nouveau td { background:#fff8e1; }
-  #vue-admin .retirer { background:#fff; color:#c1121f; border:1px solid #c1121f; padding:5px 10px; font-size:13px; margin:0; }
-  #vue-admin .badge { font-size:12px; padding:3px 8px; border-radius:999px; background:#eaf6f1; color:var(--vert); font-weight:700; }
-  #vue-admin .badge.non { background:#fdecea; color:#c1121f; }
-  .vue[hidden] { display:none !important; }
-  .vue { animation:vue-entree .5s ease both; }
-  @keyframes vue-entree { from { opacity:0; transform:translateY(14px); } }
-
+.featured-card>img{width:100%;height:180px;object-fit:contain;border-radius:10px;margin-bottom:16px;background:#eef3ef}@media(min-width:721px) and (max-width:760px){.nav nav{top:76px}}
 </style>
 </head>
 <body>
-<div class="rideau" id="rideau" aria-hidden="true"><div class="marque">NEXORA<span>Digital</span></div></div>
-
-<header>
-  <div class="nav">
-    <a class="logo" href="#accueil">NEXORA<span> Digital</span></a>
-    <nav id="nav-accueil"><a class="vers-produits" href="#produits">Nos logiciels</a><a href="#vision">Notre vision</a><a href="#contact">Contact</a></nav>
-    <nav id="nav-produits" hidden><a class="retour" href="#accueil">← Retour à l'accueil</a></nav>
-  </div>
-</header>
-
-<div class="vue" id="vue-accueil">
-<div class="hero">
-  <svg class="fond" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b6b4f"/><stop offset="1" stop-color="#14a37a"/></linearGradient>
-      <linearGradient id="barre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ffb703" stop-opacity=".35"/></linearGradient>
-    </defs>
-    <rect width="1200" height="500" fill="url(#g1)"/>
-    <g stroke="rgba(255,255,255,.12)" stroke-width="1">
-      <path class="grille-anim" d="M0 60H1200M0 120H1200M0 180H1200M0 240H1200M0 300H1200M0 360H1200M0 420H1200M120 0V500M240 0V500M360 0V500M480 0V500M600 0V500M720 0V500M840 0V500M960 0V500M1080 0V500"/>
-    </g>
-    <g fill="url(#barre)" opacity=".5">
-      <rect class="barre" x="90" y="300" width="46" height="200" style="animation-delay:0s"/>
-      <rect class="barre" x="190" y="260" width="46" height="240" style="animation-delay:.3s"/>
-      <rect class="barre" x="290" y="220" width="46" height="280" style="animation-delay:.6s"/>
-      <rect class="barre" x="990" y="200" width="46" height="300" style="animation-delay:.9s"/>
-      <rect class="barre" x="1090" y="150" width="46" height="350" style="animation-delay:1.2s"/>
-    </g>
-    <path class="courbe" d="M0 380 C200 330 300 360 450 290 S700 220 850 200 S1050 120 1200 90" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round" opacity=".8"/>
-    <g fill="#ffd166" opacity=".35">
-      <circle class="piece" cx="620" cy="110" r="14"/><circle class="piece" cx="700" cy="170" r="10" style="animation-delay:1s"/><circle class="piece" cx="540" cy="200" r="8" style="animation-delay:2s"/>
-    </g>
-  </svg>
-  <video class="fond-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-    <source src="video/fond.mp4" type="video/mp4">
-  </video>
-  <div class="voile"></div>
-  <div class="contenu">
-    <h1>Ça compte pour vous.<br>Nous, on s'en occupe.</h1>
-    <div class="slogan" id="slogan"></div>
-    <p class="sous">Choisissez le logiciel qui vous fait gagner du temps : caisse, stock, factures ou paie. Un seul fichier, sans installation, et vos données restent chez vous.</p>
-    <a class="btn btn-or vers-produits" href="#produits">Voir les produits</a>
-  </div>
+<header class="top"><div class="wrap nav"><a href="#accueil" class="logo" aria-label="NEXORA Digital accueil"><span class="brandmark">N</span><span>NEXORA<small>DIGITAL</small></span></a><nav id="site-nav" aria-label="Navigation principale"><a data-nav="accueil" href="#accueil">Accueil</a><a data-nav="vision" href="#vision">L'entreprise</a><a data-nav="solutions" href="#solutions">Solutions</a><a data-nav="produits" href="#produits">Catalogue</a><a data-nav="assistance" href="#assistance">Assistance</a><a data-nav="contact" href="#contact">Contact</a></nav><a class="btn primary nav-contact" href="#contact">Parlons de votre projet →</a><button id="menu-toggle" class="btn outline menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu ☰</button></div></header>
+<main id="public">
+<div class="page-view" id="page-accueil" data-page="accueil">
+ <div class="hero"><video autoplay muted loop playsinline preload="metadata" poster="video/fond.jpg" aria-hidden="true"><source src="video/fond.mp4" type="video/mp4"></video><div class="wrap hero-grid"><div><div class="eyebrow">La technologie au service de l'entrepreneuriat</div><h1>Le quotidien change.<br><em>Votre gestion aussi.</em></h1><p>Notre ambition : rendre le numérique accessible à chaque entrepreneur, pour transformer les opérations quotidiennes en décisions plus claires, en temps gagné et en opportunités de croissance.</p><div class="actions"><a class="btn primary" href="#produits">Explorer nos logiciels →</a><a class="btn darkoutline" href="#vision">Découvrir notre vision</a></div><div class="hero-note"><span>✓ Conçu pour les entrepreneurs</span><span>✓ Une approche simple et accessible</span></div></div><div class="hero-visual" id="hero-visual"></div></div></div>
+ <div class="trust"><div class="wrap trust-grid"><div class="trust-item"><span class="trust-symbol" id="home-count">20</span><div><strong>Solutions au catalogue</strong><small>Plusieurs métiers, un même objectif</small></div></div><div class="trust-item"><span class="trust-symbol">↓</span><div><strong>Livraison numérique</strong><small>Après votre achat</small></div></div><div class="trust-item"><span class="trust-symbol">▣</span><div><strong>Sans installation complexe</strong><small>Un navigateur récent</small></div></div><div class="trust-item"><span class="trust-symbol">◇</span><div><strong>Proximité</strong><small>Une équipe joignable au Togo</small></div></div></div></div>
+ <section class="wrap home-story"><div class="split-story"><div><div class="section-kicker">Notre raison d'être</div><h2>Le numérique ne devrait pas être un privilège.</h2><p>Une vente oubliée, un stock mal suivi, une facture égarée ou des dépenses dispersées dans plusieurs carnets : ces petits obstacles du quotidien peuvent freiner une entreprise. NEXORA Digital est née d'une conviction : la technologie doit simplifier la vie de ceux qui entreprennent, et non leur imposer de nouvelles contraintes.</p><p>Nous développons et mettons à disposition des outils numériques de gestion accessibles, conçus pour aider les professionnels à organiser leurs activités, maîtriser leurs informations et mieux préparer leurs décisions.</p><a class="textlink" href="#vision">Notre mission et nos engagements →</a></div><div class="mission-panel"><div class="mission-quote">« Faire du numérique un allié du quotidien entrepreneurial. »</div><div class="mission-path"><div><b>Organiser</b><small>Centraliser les informations utiles.</small></div><span>→</span><div><b>Comprendre</b><small>Lire et suivre ses résultats.</small></div><span>→</span><div><b>Grandir</b><small>Agir avec davantage de visibilité.</small></div></div></div></div></section>
+ <section class="home-solutions"><div class="wrap"><div class="section-head"><div><div class="section-kicker">Ce que nous faisons</div><h2>Des solutions pour chaque réalité professionnelle.</h2><p>Que vous lanciez une activité ou gériez déjà une équipe, choisissez les outils qui répondent à vos besoins concrets.</p></div><a class="btn outline" href="#solutions">Toutes nos solutions →</a></div><div class="solution-grid"><a class="solution-card" href="#produits/vente"><span class="solution-icon">▤</span><h3>Commerce & opérations</h3><p>Vendre, encaisser, gérer les stocks, suivre les contrats et les livraisons.</p><span class="textlink">Découvrir les logiciels →</span></a><a class="solution-card" href="#produits/gestion"><span class="solution-icon">↗</span><h3>Gestion & pilotage</h3><p>Suivre les finances, comprendre les résultats, organiser projets et chantiers.</p><span class="textlink">Découvrir les logiciels →</span></a><a class="solution-card" href="#produits/equipe"><span class="solution-icon">◎</span><h3>Équipes & services</h3><p>Structurer les activités humaines : paie, présences, rendez-vous, réservations et communication.</p><span class="textlink">Découvrir les logiciels →</span></a></div></div></section>
+ <section class="wrap"><div class="section-head"><div><div class="section-kicker">Découvrir nos logiciels</div><h2>Commencer par les outils essentiels.</h2></div><a class="btn outline" href="#produits">Voir le catalogue complet →</a></div><div class="featured-grid" id="featured"></div></section>
+ <section class="home-principles"><div class="wrap"><div class="section-head"><div><div class="section-kicker">Notre approche</div><h2>Une transformation digitale à votre rythme.</h2></div></div><div class="principle-grid"><div><h3>Accessible</h3><p>Des solutions à prix affichés et des logiciels autonomes faciles à ouvrir dans un navigateur.</p></div><div><h3>Pratique</h3><p>Une réponse aux besoins du terrain : ventes, trésorerie, organisation et suivi du quotidien.</p></div><div><h3>Responsable</h3><p>Les données restent sur l'appareil dans les versions autonomes ; la sauvegarde régulière est essentielle.</p></div><div><h3>Évolutive</h3><p>Notre ambition est de faire évoluer le catalogue avec les besoins des professionnels.</p></div></div></div></section>
+ <section class="wrap closing"><div><h2>Et si votre gestion devenait plus simple ?</h2><p>Adoptez progressivement des outils qui vous ressemblent, sans compliquer votre quotidien.</p></div><a class="btn primary" href="#contact">Parlons de votre activité →</a></section>
 </div>
-
-<section id="vision">
-  <div class="vision">
-    <div>
-      <h2>Notre vision</h2>
-      <p>Chez NEXORA Digital, nous pensons qu'un entrepreneur doit passer son temps à faire grandir son affaire, pas à chercher ses chiffres.</p>
-      <p>Nous créons des logiciels simples, qui tiennent dans un seul fichier, fonctionnent sans installation et parlent votre langue : caisse, stock, factures, paie. Le compte est bon, et il reste dans vos mains.</p>
-    </div>
-    <div class="video" id="video">
-      <!-- Pour une vidéo : placer le fichier video/presentation.mp4 dans le dossier du site. -->
-      <div class="play">▶</div>
-      <div>Vidéo de présentation à venir</div>
-    </div>
-  </div>
-</section>
-
-
-<section>
-  <h2>Pourquoi ça marche ?</h2>
-  <div class="pourquoi">
-    <div><b>Sans installation</b><p>Un fichier, un navigateur, c'est tout.</p></div>
-    <div><b>Vos données chez vous</b><p>Elles restent dans l'appareil. Pas de cloud à payer.</p></div>
-    <div><b>Excel et PDF</b><p>Exportez et importez vos données en Excel, imprimez en PDF.</p></div>
-    <div><b>Plusieurs moyens de paiement</b><p>Dont le Mobile Money, pour payer simplement.</p></div>
-  </div>
-</section>
-
-<div class="final" id="contact">
-  <h2>Prêt à ne plus compter sur vos doigts ?</h2>
-  <p>Choisissez votre logiciel et commencez aujourd'hui.</p>
-  <a class="btn btn-or vers-produits" href="#produits">Voir les produits</a>
-  <p style="margin-top:26px;font-size:15px">WhatsApp : <a style="color:#ffd166" href="https://wa.me/22899260927">+228 99 26 09 27</a> · Email : <a style="color:#ffd166" href="mailto:nexoranum@gmail.com">nexoranum@gmail.com</a></p>
+<div class="page-view" id="page-vision" data-page="vision" hidden>
+ <div class="page-banner"><div class="wrap"><div class="breadcrumb"><a href="#accueil">Accueil</a> / Notre entreprise</div><h1>Digitaliser le quotidien,<br>libérer le potentiel humain.</h1><p>Notre vision : faire de la gestion numérique un réflexe naturel pour les professionnels, les entrepreneurs et les organisations.</p></div></div>
+ <section class="wrap home-story"><div class="split-story"><div><div class="section-kicker">Qui sommes-nous ?</div><h2>NEXORA Digital, des outils pour ceux qui entreprennent.</h2><p>NEXORA Digital propose des solutions numériques de gestion destinées aux entrepreneurs, PME, commerçants, indépendants et équipes. Notre objectif est de rapprocher les outils de pilotage des besoins réels du terrain.</p><p>Depuis Lomé, nous souhaitons contribuer à une culture entrepreneuriale dans laquelle une information bien organisée, facilement consultable et correctement suivie aide chacun à mieux gérer son activité.</p></div><div class="mission-panel"><div class="mission-quote">Notre ambition : que chaque entrepreneur puisse consacrer plus de temps à créer de la valeur qu'à chercher ses chiffres.</div></div></div></section>
+ <section class="home-solutions"><div class="wrap"><div class="section-head"><div><h2>Mission, vision et engagements</h2></div></div><div class="solution-grid"><article class="solution-card"><span class="solution-icon">◎</span><h3>Notre mission</h3><p>Concevoir des outils de gestion simples, accessibles et utiles, qui aident les organisations à structurer leurs opérations quotidiennes.</p></article><article class="solution-card"><span class="solution-icon">↗</span><h3>Notre vision</h3><p>Faire de la digitalisation un levier de productivité, d'autonomie et de développement pour les entrepreneurs.</p></article><article class="solution-card"><span class="solution-icon">◇</span><h3>Nos engagements</h3><p>Privilégier la simplicité, l'information claire sur les produits, la maîtrise des données et l'accompagnement dans le choix de l'outil.</p></article></div></div></section>
+ <section class="wrap"><div class="section-head"><div><div class="section-kicker">Les axes de développement</div><h2>Construire une offre qui évolue avec les usages.</h2><p>Ces orientations expriment notre projet de développement, et non des fonctionnalités déjà commercialisées.</p></div></div><div class="principle-grid"><div><h3>Digitalisation des opérations</h3><p>Rendre accessible la gestion des tâches et processus récurrents.</p></div><div><h3>Outils métiers</h3><p>Développer des solutions adaptées à des besoins spécifiques.</p></div><div><h3>Adoption numérique</h3><p>Favoriser la compréhension des outils par des guides et des démonstrations.</p></div><div><h3>Amélioration continue</h3><p>Faire évoluer l'offre en s'appuyant sur les besoins remontés par les utilisateurs.</p></div></div></section>
+ <section class="wrap closing"><div><h2>Découvrez notre approche par métier.</h2><p>Des solutions conçues pour des usages concrets.</p></div><a class="btn primary" href="#solutions">Nos solutions →</a></section>
 </div>
-
-
+<div class="page-view" id="page-solutions" data-page="solutions" hidden>
+ <div class="page-banner"><div class="wrap"><div class="breadcrumb"><a href="#accueil">Accueil</a> / Solutions</div><h1>À chaque métier,<br>sa solution numérique.</h1><p>Choisissez votre point de départ selon votre activité et vos priorités.</p></div></div>
+ <section class="wrap"><div class="solution-grid solution-grid-large"><a class="solution-card" href="#produits/vente"><span class="solution-icon">▤</span><h3>Commerce & opérations</h3><p>Pour les boutiques, points de vente, distributeurs et prestataires qui souhaitent mieux suivre les ventes, les factures, les achats, les stocks et les livraisons.</p><ul><li>Caisse et ventes</li><li>Gestion commerciale et stock</li><li>Facturation et devis</li><li>Location, crédit et livraison</li></ul><span class="textlink">Explorer le commerce →</span></a><a class="solution-card" href="#produits/gestion"><span class="solution-icon">↗</span><h3>Gestion & pilotage</h3><p>Pour les dirigeants de PME, responsables financiers et chefs de projets qui veulent organiser les informations utiles à leurs décisions.</p><ul><li>Gestion d'entreprise complète</li><li>Budget, trésorerie et comptabilité</li><li>Projets et chantiers</li><li>Documents et contrats</li></ul><span class="textlink">Explorer le pilotage →</span></a><a class="solution-card" href="#produits/equipe"><span class="solution-icon">◎</span><h3>Équipes & services</h3><p>Pour les responsables d'équipes, écoles, créateurs et prestataires qui veulent mieux coordonner les personnes, les réservations et les activités.</p><ul><li>Paie et présences</li><li>Agenda et réservations</li><li>Scolarité et paiements</li><li>Planning éditorial</li></ul><span class="textlink">Explorer les services →</span></a></div></section>
+ <section class="wrap closing"><div><h2>Vous ne savez pas quelle solution choisir ?</h2><p>Expliquez-nous votre activité : nous vous aiderons à identifier le bon point de départ.</p></div><a class="btn primary" href="#contact">Contacter NEXORA →</a></section>
 </div>
-
-<div class="vue" id="vue-produits" hidden>
-<div class="bandeau">
-  <h1>Choisissez votre logiciel</h1>
-  <p>Un logiciel, un besoin. Un fichier, sans installation.</p>
-  <span class="sep"></span>
+<div class="page-view" id="page-produits" data-page="produits" hidden>
+ <div class="page-banner compact"><div class="wrap"><div class="breadcrumb"><a href="#accueil">Accueil</a> / Catalogue</div><h1>Nos logiciels.</h1><p>Explorez notre gamme. Consultez les fonctionnalités, les aperçus et achetez le logiciel adapté à votre activité.</p></div></div>
+ <section id="produits" class="wrap"><div class="section-head"><div><h2>Le bon logiciel, pour le bon besoin.</h2><p>Découvrez les fonctionnalités, les usages et les aperçus de chaque solution avant de choisir.</p></div><a class="btn outline" href="https://hkhsopvx.mychariow.co/" target="_blank" rel="noopener">Notre boutique Chariow ↗</a></div><div class="filters" id="filters"></div><div class="count" id="count" aria-live="polite"></div><div class="catalog" id="catalog"></div></section>
 </div>
-<div class="liste">
-  <div class="filtres" id="filtres"></div>
-  <div class="grille" id="produits-grille"></div>
+<div class="page-view" id="page-detail" data-page="detail" hidden>
+ <div class="page-banner compact"><div class="wrap"><div class="breadcrumb"><a href="#accueil">Accueil</a> / <a href="#produits">Catalogue</a> / <span id="detail-crumb">Logiciel</span></div><h1 id="detail-title">Fiche logiciel</h1></div></div>
+ <section class="wrap detail-page"><a href="#produits" class="textlink">← Retour aux logiciels</a><div class="detail" id="detail"></div><div class="related-strip"><h2>Découvrez d'autres logiciels</h2><div id="related" class="featured-grid"></div></div></section>
 </div>
+<div class="page-view" id="page-assistance" data-page="assistance" hidden>
+ <div class="page-banner"><div class="wrap"><div class="breadcrumb"><a href="#accueil">Accueil</a> / Assistance</div><h1>Bien démarrer avec NEXORA.</h1><p>Comprenez le fonctionnement de nos logiciels, préparez votre achat et retrouvez les réponses aux questions courantes.</p></div></div>
+ <section class="why" id="fonctionnement"><div class="wrap why-grid"><div><h2>Votre logiciel prêt à l'emploi, en trois étapes.</h2><p>Pas de configuration technique compliquée : choisissez votre outil et commencez à organiser vos données. Pensez à sauvegarder vos informations régulièrement.</p></div><div class="steps"><div class="step"><div class="step-num">1</div><div><strong>Choisissez votre solution</strong><p>Consultez les fonctionnalités et identifiez le logiciel adapté à votre activité.</p></div></div><div class="step"><div class="step-num">2</div><div><strong>Achetez sur Chariow</strong><p>Le paiement et la livraison du fichier numérique sont gérés par la boutique.</p></div></div><div class="step"><div class="step-num">3</div><div><strong>Téléchargez et ouvrez le fichier</strong><p>Décompressez le ZIP, ouvrez le fichier HTML dans un navigateur récent et configurez vos données.</p></div></div></div></div></section>
+ <section id="faq" class="wrap"><div class="faq"><h2>Questions fréquentes</h2><details><summary>Comment vais-je recevoir mon logiciel ?</summary><p>Après le paiement sur Chariow, récupérez le fichier numérique depuis votre espace de commande.</p></details><details><summary>Ai-je besoin d'installer un programme ?</summary><p>Les logiciels HTML s'ouvrent directement dans un navigateur récent. Décompressez d'abord l'archive ZIP si nécessaire.</p></details><details><summary>Mes données sont-elles synchronisées entre appareils ?</summary><p>Les versions autonomes stockent les données dans le navigateur de l'appareil. Elles ne se synchronisent pas automatiquement. Faites des sauvegardes régulières selon les options du logiciel.</p></details><details><summary>Les visuels correspondent-ils aux interfaces réelles ?</summary><p>Les visuels portant la mention « Aperçu illustratif » présentent un exemple de l'usage du logiciel, pas une capture de son interface réelle. Les captures authentiques seront identifiées comme telles.</p></details><details><summary>Comment obtenir de l'aide avant l'achat ?</summary><p>Contactez-nous sur WhatsApp ou par email pour préciser votre besoin et choisir le logiciel le plus approprié.</p></details></div></section>
+ <section class="wrap closing"><div><h2>Une question qui reste sans réponse ?</h2><p>Contactez-nous avant d'acheter votre logiciel.</p></div><a class="btn primary" href="#contact">Obtenir de l'aide →</a></section>
 </div>
-
-<div class="vue" id="vue-admin" hidden>
-<div class="entete"><h1>NEXORA : gestion des produits</h1><p>Ajoutez un produit ou activez un lien de paiement, puis téléchargez la nouvelle version du site (index.html).</p></div>
-  <div class="fiche">
-    <h2>Comment ajouter un produit</h2>
-    <ol class="etapes">
-      <li>Créez le produit sur votre compte Chariow (nom, prix, description, fichier).</li>
-      <li>Copiez son lien produit (par exemple https://hkhsopvx.mychariow.co/prd_xxxxx).</li>
-      <li>Remplissez le formulaire ci-dessous et cliquez sur <b>Ajouter à la liste</b>.</li>
-      <li>Cliquez sur <b>Télécharger index.html</b>, puis remplacez le fichier index.html du site par celui-ci.</li>
-    </ol>
-  </div>
-
-  <div class="fiche">
-    <h2>Nouveau produit</h2>
-    <p class="aide">Le lien Chariow se transforme tout seul en lien de paiement (…/checkout), comme pour les produits déjà en ligne.</p>
-    <div class="deux">
-      <div><label for="nom">Nom du produit</label><input id="nom" placeholder="Ex. Gestion des dépenses"></div>
-      <div><label for="prix">Prix (FCFA)</label><input id="prix" type="number" min="0" step="500" placeholder="Ex. 10000"></div>
-    </div>
-    <div class="deux">
-      <div><label for="categorie">Catégorie</label>
-        <select id="categorie"><option value="vente">Vente & caisse</option><option value="gestion">Gestion & finances</option><option value="equipe">Équipe & services</option></select></div>
-      <div><label for="lien">Lien produit Chariow</label><input id="lien" placeholder="https://hkhsopvx.mychariow.co/prd_xxxxx"></div>
-    </div>
-    <label for="description">Description (une ou deux phrases, en français)</label>
-    <textarea id="description" placeholder="Décrivez ce que fait le logiciel et ce qu'il apporte à l'entrepreneur."></textarea>
-    <button id="ajouter">Ajouter à la liste</button>
-    <p class="msg" id="msg-ajout"></p>
-  </div>
-
-  <div class="fiche">
-    <h2>Produits du site</h2>
-    <p class="aide">Vous pouvez aussi renseigner le lien Chariow ou le prix d'un produit « Bientôt disponible » : il deviendra disponible sur le site.</p>
-    <table>
-      <thead><tr><th>Produit</th><th>Prix</th><th>Lien Chariow</th><th>Statut</th><th></th></tr></thead>
-      <tbody id="liste"></tbody>
-    </table>
-    <button id="telecharger">Télécharger index.html</button>
-    <button class="secondaire" id="effacer-brouillon">Vider les modifications</button>
-    <p class="msg" id="msg-fichier"></p>
-  </div>
+<div class="page-view" id="page-contact" data-page="contact" hidden>
+ <div class="page-banner"><div class="wrap"><div class="breadcrumb"><a href="#accueil">Accueil</a> / Contact</div><h1>Parlons de vos besoins.</h1><p>Une question sur notre catalogue, un besoin de digitalisation ou un projet à nous soumettre ? Nous sommes à votre écoute.</p></div></div>
+ <section class="wrap"><div class="contact-grid"><article class="solution-card"><span class="solution-icon">✆</span><h3>WhatsApp</h3><p>Échangez directement avec nous sur le logiciel adapté à votre activité.</p><a class="btn primary" href="https://wa.me/22899260927" target="_blank" rel="noopener">+228 99 26 09 27 ↗</a></article><article class="solution-card"><span class="solution-icon">✉</span><h3>Courrier électronique</h3><p>Présentez votre activité, vos besoins et vos questions.</p><a class="btn outline" href="mailto:nexoranum@gmail.com">nexoranum@gmail.com ↗</a></article><article class="solution-card"><span class="solution-icon">⌖</span><h3>Lomé, Togo</h3><p>NEXORA Digital s'inscrit dans une démarche de proximité avec les entrepreneurs et les professionnels.</p><a class="textlink" href="#vision">Découvrir notre entreprise →</a></article></div></section>
+ <section class="wrap contact-form-wrap"><div><div class="section-kicker">Votre projet</div><h2>Décrivez-nous votre besoin.</h2><p>Ce formulaire prépare un message WhatsApp ; vous pourrez le relire avant de l'envoyer.</p></div><form id="contact-form"><label for="contact-name">Votre nom</label><input id="contact-name" required placeholder="Nom et prénom"><label for="contact-activity">Votre activité</label><input id="contact-activity" required placeholder="Ex. Commerce, cabinet, entreprise de BTP"><label for="contact-topic">Votre besoin</label><select id="contact-topic"><option>Choisir un logiciel</option><option>Question avant achat</option><option>Assistance logiciel</option><option>Projet de digitalisation</option><option>Autre demande</option></select><label for="contact-message">Votre message</label><textarea id="contact-message" required placeholder="Expliquez ce que vous souhaitez gérer plus facilement…"></textarea><button type="submit" class="btn primary">Préparer le message WhatsApp ↗</button></form></section>
 </div>
+</main>
 
-<footer>© NEXORA Digital · Lomé, Togo · WhatsApp +228 99 26 09 27</footer>
+<main id="admin" class="wrap" hidden><h1>Administration du catalogue</h1><p>Modifiez votre brouillon local puis exportez le fichier complet à publier sur GitHub. Cette page ne publie jamais directement les changements.</p><div class="admin-panel"><h2 id="admin-title">Ajouter un produit</h2><div class="admin-grid"><div><label for="a-name">Nom</label><input id="a-name"></div><div><label for="a-price">Prix affiché</label><input id="a-price" placeholder="20 000 FCFA"></div><div><label for="a-cat">Catégorie</label><select id="a-cat"><option value="vente">Vente & commerce</option><option value="gestion">Gestion & finances</option><option value="equipe">Équipe & services</option></select></div><div><label for="a-link">Lien Chariow</label><input id="a-link" placeholder="https://hkhsopvx.mychariow.co/prd_…"></div><div><label for="a-hook">Accroche</label><input id="a-hook"></div><div><label for="a-audience">Public cible</label><input id="a-audience"></div><div><label for="a-desc">Description</label><textarea id="a-desc"></textarea></div><div><label for="a-features">Fonctionnalités (une par ligne)</label><textarea id="a-features"></textarea></div><div><label for="a-screens">Titres des aperçus (une par ligne)</label><textarea id="a-screens"></textarea></div><div><label for="a-images">Captures réelles : URL HTTPS ou chemin relatif (une par ligne)</label><textarea id="a-images" placeholder="images/produit-dashboard.png"></textarea><label for="a-files">Ou importer des images réelles</label><input id="a-files" type="file" accept="image/png,image/jpeg,image/webp" multiple></div></div><p class="admin-message" id="admin-msg" aria-live="polite"></p><div class="actions"><button class="btn primary" id="save-product">Enregistrer le produit</button><button class="btn outline" id="cancel-edit">Nouveau produit</button></div></div><div class="admin-panel"><h2>Produits</h2><div class="admin-list" id="admin-list"></div><div class="actions"><button class="btn primary" id="export">Télécharger index.html</button><button class="btn outline" id="discard">Annuler le brouillon local</button><a class="btn outline" href="#produits">Retour au catalogue</a></div></div></main>
+<footer><div class="wrap"><div class="footer-grid"><a class="logo" href="#accueil"><span class="brandmark">N</span><span>NEXORA<small>DIGITAL</small></span></a><div class="footer-nav"><a href="#vision">L'entreprise</a><a href="#solutions">Solutions</a><a href="#produits">Catalogue</a><a href="#assistance">Assistance</a><a href="#contact">Contact</a></div><a href="https://wa.me/22899260927" target="_blank" rel="noopener">WhatsApp ↗</a></div><div class="footer-bottom"><span>© NEXORA Digital · Lomé, Togo</span><a href="mailto:nexoranum@gmail.com">nexoranum@gmail.com</a><a href="#admin">Administration</a></div></div></footer>
 
+<script type="application/json" id="product-data">[
+  {
+    "nom": "Business Manager 2027 PRO",
+    "prix": "20 000 FCFA",
+    "lien": "https://hkhsopvx.mychariow.co/prd_qeh6ekiu/checkout",
+    "categorie": "gestion",
+    "description": "Gestion complète de votre entreprise sur l'exercice 2027 : caisse, facturation, achats, stock, rapports et trésorerie, dans un seul fichier.",
+    "accroche": "Pilotez toute votre activité depuis un seul outil.",
+    "public": "Commerçants, PME et entrepreneurs",
+    "features": [
+      "Caisse et facturation",
+      "Suivi des achats, ventes et dépenses",
+      "Stock et alertes de réapprovisionnement",
+      "Tableau de bord et rapports mensuels",
+      "Import des listes de produits et clients, exports Excel/PDF"
+    ],
+    "screens": [
+      "Tableau de bord",
+      "Caisse",
+      "Rapports"
+    ],
+    "images": []
+  },
+  {
+    "nom": "Suite commerce",
+    "prix": "16 000 FCFA",
+    "lien": "https://hkhsopvx.mychariow.co/prd_pgkq9xxe/checkout",
+    "categorie": "vente",
+    "description": "Caisse, ventes, achats et stock pour votre commerce, dans un seul fichier HTML sans installation.",
+    "accroche": "Gardez vos opérations commerciales sous contrôle.",
+    "public": "Boutiques et commerces",
+    "features": [
+      "Enregistrement des ventes",
+      "Gestion des achats",
+      "Suivi du stock",
+      "Caisse au quotidien"
+    ],
+    "screens": [
+      "Ventes",
+      "Achats",
+      "Stock"
+    ],
+    "images": []
+  },
+  {
+    "nom": "Caisse et ventes",
+    "prix": "10 000 FCFA",
+    "lien": "https://hkhsopvx.mychariow.co/prd_klqe6axs/checkout",
+    "categorie": "vente",
+    "description": "Un logiciel de caisse simple pour enregistrer vos ventes du jour, encaisser et imprimer le ticket.",
+    "accroche": "Encaissez rapidement et gardez une trace de chaque vente.",
+    "public": "Boutiques, points de vente et kiosques",
+    "features": [
+      "Catalogue produits",
+      "Enregistrement des ventes",
+      "Encaissement",
+      "Impression du ticket"
+    ],
+    "screens": [
+      "Caisse",
+      "Journal des ventes",
+      "Ticket"
+    ],
+    "images": []
+  },
+  {
+    "nom": "Gestion commerciale",
+    "prix": "16 000 FCFA",
+    "lien": "https://hkhsopvx.mychariow.co/prd_b5ish99n/checkout",
+    "categorie": "vente",
+    "description": "Suivez vos clients, fournisseurs, produits et ventes, avec tableau de bord et exports Excel et PDF.",
+    "accroche": "Centralisez votre suivi commercial et gagnez en visibilité.",
+    "public": "PME, distributeurs et commerçants",
+    "features": [
+      "Fichier clients et fournisseurs",
+      "Suivi des produits et des ventes",
+      "Tableau de bord",
+      "Exports Excel et PDF"
+    ],
+    "screens": [
+      "Tableau de bord",
+      "Clients",
+      "Ventes"
+    ],
+    "images": []
+  },
+  {
+    "nom": "Gestion de stock",
+    "prix": "12 000 FCFA",
+    "lien": "https://hkhsopvx.mychariow.co/prd_gpll7h1h/checkout",
+    "categorie": "vente",
+    "description": "Gérez vos articles, vos entrées et vos sorties, avec un seuil d'alerte pour savoir quand recommander.",
+    "accroche": "Sachez ce qui entre, ce qui sort et ce qu'il reste.",
+    "public": "Commerces, dépôts et magasins",
+    "features": [
+      "Catalogue articles",
+      "Entrées et sorties",
+      "Suivi des quantités",
+      "Seuils d'alerte"
+    ],
+    "screens": [
+      "État du stock",
+      "Mouvements",
+      "Réapprovisionnement"
+    ],
+    "images": []
+  },
+  {
+    "nom": "Facturation et devis",
+    "prix": "7 000 FCFA",
+    "lien": "https://hkhsopvx.mychariow.co/prd_e7y8fk5b/checkout",
+    "categorie": "vente",
+    "description": "Créez devis et factures numérotés, prêts à imprimer ou à exporter en PDF.",
+    "accroche": "Créez des documents commerciaux clairs et professionnels.",
+    "public": "Indépendants, artisans et PME",
+    "features": [
+      "Création de devis",
+      "Factures numérotées",
+      "Documents imprimables",
+      "Export PDF"
+    ],
+    "screens": [
+      "Factures",
+      "Devis",
+      "Document"
+    ],
+    "images": []
+  },
+  {
+    "nom": "Budget et trésorerie",
+    "prix": "10 000 FCFA",
+    "lien": "https://hkhsopvx.mychariow.co/prd_mgb2smam/checkout",
+    "categorie": "gestion",
+    "description": "Suivez vos entrées et sorties d'argent et votre solde, mois par mois.",
+    "accroche": "Anticipez vos besoins d'argent et suivez votre solde.",
+    "public": "Entrepreneurs et responsables financiers",
+    "features": [
+      "Entrées d'argent",
+      "Sorties d'argent",
+      "Solde de trésorerie",
+      "Vue mensuelle"
+    ],
+    "screens": [
+      "Trésorerie",
+      "Entrées / sorties",
+      "Budget mensuel"
+    ],
+    "images": []
+  },
+  {
+    "nom": "Comptabilité",
+    "prix": "17 500 FCFA",
+    "lien": "https://hkhsopvx.mychariow.co/prd_2fur2nr7/checkout",
+    "categorie": "gestion",
+    "description": "Tenez le journal de vos écritures en partie double, avec vos comptes et vos exports Excel.",
+    "accroche": "Organisez votre journal comptable au fil des opérations.",
+    "public": "PME et responsables administratifs",
+    "features": [
+      "Journal des écritures",
+      "Comptes",
+      "Écritures en partie double",
+      "Export Excel"
+    ],
+    "screens": [
+      "Journal",
+      "Comptes",
+      "Écritures"
+    ],
+    "images": []
+  },
+  {
+    "nom": "Location et crédit",
+    "prix": "20 000 FCFA",
+    "lien": "https://hkhsopvx.mychariow.co/prd_493oi0ao/checkout",
+    "categorie": "vente",
+    "description": "Suivez vos contrats de location et de vente à crédit, leurs paiements et leur solde.",
+    "accroche": "Suivez vos contrats et les montants restant à encaisser.",
+    "public": "Loueurs et vendeurs à crédit",
+    "features": [
+      "Contrats de location",
+      "Ventes à crédit",
+      "Suivi des paiements",
+      "Soldes des contrats"
+    ],
+    "screens": [
+      "Contrats",
+      "Paiements",
+      "Échéances"
+    ],
+    "images": []
+  },
+  {
+    "nom": "Suivi des livraisons",
+    "prix": "8 000 FCFA",
+    "lien": "https://hkhsopvx.mychariow.co/prd_o3r9e01n/checkout",
+    "categorie": "vente",
+    "description": "Enregistrez vos livraisons clients, avec le bon de livraison, l'adresse et le suivi de chaque envoi.",
+    "accroche": "Suivez chaque commande jusqu'à sa remise au client.",
+    "public": "Commerces et services de livraison",
+    "features": [
+      "Bons de livraison",
+      "Coordonnées et adresse",
+      "Suivi de chaque envoi",
+      "Historique des livraisons"
+    ],
+    "screens": [
+      "Livraisons",
+      "Bons",
+      "Suivi"
+    ],
+    "images": []
+  },
+  {
+    "nom": "Suivi de projets",
+    "prix": "20 000 FCFA",
+    "lien": "https://hkhsopvx.mychariow.co/prd_gzntcfcs/checkout",
+    "categorie": "gestion",
+    "description": "Organisez vos projets en tâches, avec les responsables, les dates de début et les durées.",
+    "accroche": "Transformez vos objectifs en tâches faciles à suivre.",
+    "public": "Chefs de projets et petites équipes",
+    "features": [
+      "Organisation des projets",
+      "Tâches et responsables",
+      "Dates de début",
+      "Durée des tâches"
+    ],
+    "screens": [
+      "Projets",
+      "Tâches",
+      "Échéances"
+    ],
+    "images": []
+  },
+  {
+    "nom": "Suivi de chantier",
+    "prix": "20 000 FCFA",
+    "lien": "https://hkhsopvx.mychariow.co/prd_54lckhea/checkout",
+    "categorie": "gestion",
+    "description": "Suivez chaque chantier : son client, son budget, sa date de fin prévue et ses dépenses.",
+    "accroche": "Gardez une vue claire sur les coûts de vos chantiers.",
+    "public": "Entrepreneurs BTP et chefs de chantier",
+    "features": [
+      "Fiches chantiers",
+      "Clients",
+      "Budgets et dépenses",
+      "Dates de fin prévues"
+    ],
+    "screens": [
+      "Chantiers",
+      "Dépenses",
+      "Budgets"
+    ],
+    "images": []
+  },
+  {
+    "nom": "Paie et salaires",
+    "prix": "10 000 FCFA",
+    "lien": "",
+    "categorie": "equipe",
+    "description": "Calculez les salaires de vos employés selon vos taux de cotisations, et imprimez le bulletin.",
+    "accroche": "Simplifiez la préparation de la paie de votre équipe.",
+    "public": "PME et responsables RH",
+    "features": [
+      "Fiches employés",
+      "Calcul des salaires",
+      "Taux de cotisations paramétrables",
+      "Bulletins imprimables"
+    ],
+    "screens": [
+      "Paie",
+      "Employés",
+      "Bulletin"
+    ],
+    "images": []
+  },
+  {
+    "nom": "Pointage et présences",
+    "prix": "5 000 FCFA",
+    "lien": "",
+    "categorie": "equipe",
+    "description": "Notez les présences de votre équipe jour après jour et consultez le bilan du mois.",
+    "accroche": "Suivez les présences sans multiplier les feuilles papier.",
+    "public": "Responsables d'équipe et RH",
+    "features": [
+      "Registre des présences",
+      "Suivi par collaborateur",
+      "Saisie quotidienne",
+      "Bilan mensuel"
+    ],
+    "screens": [
+      "Présences",
+      "Équipe",
+      "Bilan"
+    ],
+    "images": []
+  },
+  {
+    "nom": "Agenda et rendez-vous",
+    "prix": "6 500 FCFA",
+    "lien": "",
+    "categorie": "equipe",
+    "description": "Notez vos rendez-vous avec vos clients, avec les rappels à envoyer pour les prochaines 48 heures.",
+    "accroche": "Gardez vos rendez-vous organisés et vos rappels à portée de main.",
+    "public": "Prestataires et indépendants",
+    "features": [
+      "Fiches rendez-vous",
+      "Clients",
+      "Dates et horaires",
+      "Rappels des prochaines 48 heures"
+    ],
+    "screens": [
+      "Agenda",
+      "Rendez-vous",
+      "Rappels"
+    ],
+    "images": []
+  },
+  {
+    "nom": "Réservations et planning",
+    "prix": "15 000 FCFA",
+    "lien": "",
+    "categorie": "equipe",
+    "description": "Gérez les réservations de vos salles, terrains ou tables, avec la date, l'heure et la durée.",
+    "accroche": "Organisez l'occupation de vos ressources et vos réservations.",
+    "public": "Salles, terrains et prestataires",
+    "features": [
+      "Gestion des ressources",
+      "Réservations",
+      "Dates et heures",
+      "Durée des créneaux"
+    ],
+    "screens": [
+      "Planning",
+      "Réservations",
+      "Ressources"
+    ],
+    "images": []
+  },
+  {
+    "nom": "Scolarité et paiements",
+    "prix": "15 000 FCFA",
+    "lien": "",
+    "categorie": "equipe",
+    "description": "Suivez vos élèves, la grille des frais de scolarité, les paiements reçus et les relances.",
+    "accroche": "Centralisez vos dossiers élèves et vos encaissements.",
+    "public": "Écoles et centres de formation",
+    "features": [
+      "Fiches élèves",
+      "Grille des frais",
+      "Suivi des paiements",
+      "Relances"
+    ],
+    "screens": [
+      "Élèves",
+      "Paiements",
+      "Frais scolaires"
+    ],
+    "images": []
+  },
+  {
+    "nom": "Planning de publications",
+    "prix": "7 000 FCFA",
+    "lien": "",
+    "categorie": "equipe",
+    "description": "Préparez vos publications pour les réseaux sociaux : date, heure, réseau, sujet et texte.",
+    "accroche": "Préparez votre communication au lieu de publier dans l'urgence.",
+    "public": "Créateurs et petites marques",
+    "features": [
+      "Calendrier éditorial",
+      "Choix du réseau social",
+      "Sujets et textes",
+      "Date et heure de publication"
+    ],
+    "screens": [
+      "Calendrier",
+      "Publications",
+      "Contenus"
+    ],
+    "images": []
+  },
+  {
+    "nom": "Gestion documentaire",
+    "prix": "10 000 FCFA",
+    "lien": "",
+    "categorie": "gestion",
+    "description": "Classez les documents de votre entreprise par catégorie, avec date d'émission et date d'expiration.",
+    "accroche": "Retrouvez les références de vos documents importants.",
+    "public": "PME et services administratifs",
+    "features": [
+      "Classement par catégorie",
+      "Références documentaires",
+      "Dates d'émission",
+      "Dates d'expiration"
+    ],
+    "screens": [
+      "Documents",
+      "Catégories",
+      "Échéances"
+    ],
+    "images": []
+  },
+  {
+    "nom": "Modèles de contrats",
+    "prix": "10 000 FCFA",
+    "lien": "",
+    "categorie": "gestion",
+    "description": "Générez vos contrats et courriers à partir de modèles, en remplissant l'entreprise, le client, l'objet, le montant et la durée.",
+    "accroche": "Gagnez du temps dans la rédaction de documents courants.",
+    "public": "Entrepreneurs et administratifs",
+    "features": [
+      "Modèles de contrats",
+      "Modèles de courriers",
+      "Champs personnalisables",
+      "Génération à partir des informations saisies"
+    ],
+    "screens": [
+      "Modèles",
+      "Contrat",
+      "Courrier"
+    ],
+    "images": []
+  }
+]</script>
 <script>
-/*PRODUITS_DEBUT*/
-/*
-  PRODUITS NEXORA DIGITAL
-  Modifiez ce fichier (ou utilisez admin.html pour le générer) pour ajouter un produit.
-  lien : lien de paiement Chariow (se termine par /checkout). Lien vide = « Bientôt disponible ».
-  categorie : vente | gestion | equipe
-*/
-const PRODUITS = [
-  { nom: "Business Manager 2027 PRO", prix: "20 000 FCFA", lien: "https://hkhsopvx.mychariow.co/prd_qeh6ekiu/checkout", categorie: "gestion",
-    description: "Gestion complète de votre entreprise sur l'exercice 2027 : caisse, facturation, achats, stock, rapports et trésorerie, dans un seul fichier." },
-  { nom: "Suite commerce", prix: "16 000 FCFA", lien: "https://hkhsopvx.mychariow.co/prd_pgkq9xxe/checkout", categorie: "vente",
-    description: "Caisse, ventes, achats et stock pour votre commerce, dans un seul fichier HTML sans installation." },
-  { nom: "Caisse et ventes", prix: "10 000 FCFA", lien: "https://hkhsopvx.mychariow.co/prd_klqe6axs/checkout", categorie: "vente",
-    description: "Un logiciel de caisse simple pour enregistrer vos ventes du jour, encaisser et imprimer le ticket." },
-  { nom: "Gestion commerciale", prix: "16 000 FCFA", lien: "https://hkhsopvx.mychariow.co/prd_b5ish99n/checkout", categorie: "vente",
-    description: "Suivez vos clients, fournisseurs, produits et ventes, avec tableau de bord et exports Excel et PDF." },
-  { nom: "Gestion de stock", prix: "12 000 FCFA", lien: "https://hkhsopvx.mychariow.co/prd_gpll7h1h/checkout", categorie: "vente",
-    description: "Gérez vos articles, vos entrées et vos sorties, avec un seuil d'alerte pour savoir quand recommander." },
-  { nom: "Facturation et devis", prix: "7 000 FCFA", lien: "https://hkhsopvx.mychariow.co/prd_e7y8fk5b/checkout", categorie: "vente",
-    description: "Créez devis et factures numérotés, prêts à imprimer ou à exporter en PDF." },
-  { nom: "Budget et trésorerie", prix: "10 000 FCFA", lien: "https://hkhsopvx.mychariow.co/prd_mgb2smam/checkout", categorie: "gestion",
-    description: "Suivez vos entrées et sorties d'argent et votre solde, mois par mois." },
-  { nom: "Comptabilité", prix: "17 500 FCFA", lien: "https://hkhsopvx.mychariow.co/prd_2fur2nr7/checkout", categorie: "gestion",
-    description: "Tenez le journal de vos écritures en partie double, avec vos comptes et vos exports Excel." },
-  { nom: "Location et crédit", prix: "20 000 FCFA", lien: "https://hkhsopvx.mychariow.co/prd_493oi0ao/checkout", categorie: "vente",
-    description: "Suivez vos contrats de location et de vente à crédit, leurs paiements et leur solde." },
-  { nom: "Suivi des livraisons", prix: "8 000 FCFA", lien: "https://hkhsopvx.mychariow.co/prd_o3r9e01n/checkout", categorie: "vente",
-    description: "Enregistrez vos livraisons clients, avec le bon de livraison, l'adresse et le suivi de chaque envoi." },
-  { nom: "Suivi de projets", prix: "20 000 FCFA", lien: "", categorie: "gestion",
-    description: "Organisez vos projets en tâches, avec les responsables, les dates de début et les durées." },
-  { nom: "Suivi de chantier", prix: "20 000 FCFA", lien: "", categorie: "gestion",
-    description: "Suivez chaque chantier : son client, son budget, sa date de fin prévue et ses dépenses." },
-  { nom: "Paie et salaires", prix: "10 000 FCFA", lien: "", categorie: "equipe",
-    description: "Calculez les salaires de vos employés selon vos taux de cotisations, et imprimez le bulletin." },
-  { nom: "Pointage et présences", prix: "5 000 FCFA", lien: "", categorie: "equipe",
-    description: "Notez les présences de votre équipe jour après jour et consultez le bilan du mois." },
-  { nom: "Agenda et rendez-vous", prix: "6 500 FCFA", lien: "", categorie: "equipe",
-    description: "Notez vos rendez-vous avec vos clients, avec les rappels à envoyer pour les prochaines 48 heures." },
-  { nom: "Réservations et planning", prix: "15 000 FCFA", lien: "", categorie: "equipe",
-    description: "Gérez les réservations de vos salles, terrains ou tables, avec la date, l'heure et la durée." },
-  { nom: "Scolarité et paiements", prix: "15 000 FCFA", lien: "", categorie: "equipe",
-    description: "Suivez vos élèves, la grille des frais de scolarité, les paiements reçus et les relances." },
-  { nom: "Planning de publications", prix: "7 000 FCFA", lien: "", categorie: "equipe",
-    description: "Préparez vos publications pour les réseaux sociaux : date, heure, réseau, sujet et texte." },
-  { nom: "Gestion documentaire", prix: "10 000 FCFA", lien: "", categorie: "gestion",
-    description: "Classez les documents de votre entreprise par catégorie, avec date d'émission et date d'expiration." },
-  { nom: "Modèles de contrats", prix: "10 000 FCFA", lien: "", categorie: "gestion",
-    description: "Générez vos contrats et courriers à partir de modèles, en remplissant l'entreprise, le client, l'objet, le montant et la durée." },
-];
-/*PRODUITS_FIN*/
-  /*PRODUITS_CONTROLE*/
-  // Slogans qui s'écrivent tout seuls
-  const slogans = [
-    "Vos stocks, vos ventes, vos factures : enfin en ordre.",
-    "Un fichier. Zéro installation. Vos chiffres clairs.",
-    "Ne comptez plus sur vos doigts : comptez sur NEXORA.",
-    "Des outils pensés pour les entrepreneurs togolais."
-  ];
-  let si = 0, ci = 0, effacer = false;
-  const sl = document.getElementById("slogan");
-  function tape() {
-    const txt = slogans[si];
-    sl.innerHTML = txt.slice(0, ci) + '<span class="curseur"></span>';
-    if (!effacer && ci < txt.length) { ci++; setTimeout(tape, 55); }
-    else if (!effacer) { effacer = true; setTimeout(tape, 1800); }
-    else if (ci > 0) { ci--; setTimeout(tape, 25); }
-    else { effacer = false; si = (si + 1) % slogans.length; setTimeout(tape, 300); }
-  }
-  tape();
+'use strict';
+const $=id=>document.getElementById(id);
+const catNames={vente:'Vente & commerce',gestion:'Gestion & finances',equipe:'Équipe & services'};
+const base=JSON.parse($('product-data').textContent);
+const clone=x=>JSON.parse(JSON.stringify(x));
+let products=clone(base),filter='tous',query='',selected=null,editing=-1,uploadedImages=[];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function safeImage(s){return /^(https:\/\/[^\s]+|data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+|(?:\.\/)?[\w-]+(?:\/[\w.-]+)*\.(?:png|jpe?g|webp))$/i.test(s)}
+function normalizeLink(s){s=s.trim();if(!s)return '';const m=s.match(/^https:\/\/hkhsopvx\.mychariow\.co\/(prd_[a-z0-9]+)(?:\/checkout)?\/?$/i);if(!m)throw Error('Lien Chariow invalide.');return 'https://hkhsopvx.mychariow.co/'+m[1]+'/checkout'}
+function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function validImages(p){return (p.images||[]).filter(safeImage)}
+function preview(p,idx=0){const title=p.screens?.[idx]||p.screens?.[0]||'Vue générale',f=p.screens||['Vue générale'];const rows=(p.features||[]).slice(0,3); const chart=idx===1||p.nom.includes('Manager');return '<div class="mini"><div class="mini-header"><span class="dots"><i></i><i></i><i></i></span><strong>'+esc(p.nom)+'</strong><span>Démo</span></div><div class="mini-shell"><div class="mini-sidebar"><b>NEXORA</b>'+f.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div><div class="mini-main"><div class="mini-title">'+esc(title)+'<small>Exemple de présentation</small></div><div class="mini-kpis"><div class="mini-kpi"><small>Exemple de dossiers</small><b>24</b></div><div class="mini-kpi"><small>Suivi en cours</small><b>08</b></div></div>'+(chart?'<div class="mini-chart">'+[35,57,43,82,59,92,75,96].map(h=>'<i style="height:'+h+'%"></i>').join('')+'</div>':'<div class="mini-table">'+rows.map((x,i)=>'<div><b>'+esc(x)+'</b><span>Ex. 0'+(i+1)+'</span><span class="mini-pill">Suivi</span></div>').join('')+'</div>')+'</div></div><div class="mini-caption">Aperçu illustratif · pas une capture réelle</div></div>'}
+function thumb(p){const img=validImages(p)[0];return img?'<img loading="lazy" src="'+esc(img)+'" alt="Capture du logiciel '+esc(p.nom)+'">':preview(p)}
+function filterUI(){const opts=[['tous','Tous les logiciels'],...Object.entries(catNames),['dispo','Disponibles']];$('filters').innerHTML=opts.map(([v,n])=>'<button class="filter '+(v===filter?'active':'')+'" data-filter="'+v+'" type="button">'+esc(n)+'</button>').join('')+'<label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Rechercher un logiciel…" aria-label="Rechercher un logiciel" value="'+esc(query)+'"></label>';$('filters').querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;filterUI();render()});$('search').addEventListener('input',e=>{query=e.target.value;render()})}
+function render(){const list=products.map((p,i)=>({p,i})).filter(({p})=>(filter==='tous'||filter==='dispo'&&p.lien||p.categorie===filter)&&norm([p.nom,p.description,p.public,p.accroche,...(p.features||[])].join(' ')).includes(norm(query)));$('count').textContent=list.length+' logiciel'+(list.length===1?'':'s')+' · '+list.filter(({p})=>p.lien).length+' disponible'+(list.filter(({p})=>p.lien).length===1?'':'s');$('catalog').innerHTML=list.map(({p,i})=>'<article class="product"><div class="visual" data-cat="'+esc(p.categorie)+'" data-open="'+i+'" tabindex="0" role="button" aria-label="Voir les aperçus de '+esc(p.nom)+'">'+thumb(p)+'</div><div class="product-body"><div class="status"><span>'+esc(catNames[p.categorie]||'Logiciel')+'</span><span class="'+(p.lien?'available':'soon')+'">'+(p.lien?'Disponible':'Bientôt disponible')+'</span></div><h3>'+esc(p.nom)+'</h3><p>'+esc(p.accroche||p.description)+'</p><div class="chips">'+(p.features||[]).slice(0,2).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div><div class="purchase"><div class="price"><small>Prix</small>'+esc(p.prix)+'</div><div class="card-actions"><button class="btn outline" data-open="'+i+'">Découvrir</button>'+(p.lien?'<a class="btn primary" href="'+esc(normalizeLink(p.lien))+'" target="_blank" rel="noopener">Acheter ↗</a>':'')+'</div></div></div></article>').join('')||'<div class="empty">Aucun logiciel ne correspond à votre recherche.</div>';$('catalog').querySelectorAll('[data-open]').forEach(e=>{e.onclick=()=>openDetail(+e.dataset.open);if(e.tagName!=='BUTTON')e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openDetail(+e.dataset.open)}}})}
+function gallery(p,index){let imgs=validImages(p);const names=imgs.length?imgs.map((_,i)=>'Capture '+(i+1)):(p.screens||['Vue générale']);$('gallery-main').innerHTML=imgs.length?'<img class="gallery-image" src="'+esc(imgs[index])+'" alt="Capture '+(index+1)+' de '+esc(p.nom)+'">':preview(p,index);$('gallery-tabs').innerHTML=names.map((n,i)=>'<button type="button" data-tab="'+i+'" class="'+(i===index?'active':'')+'">'+esc(n)+'</button>').join('');$('gallery-tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>gallery(p,+b.dataset.tab))}
+function showDetail(i){const p=products[i];if(!p)return;selected=i;const imgs=validImages(p);$('detail').innerHTML='<div class="detail-grid"><div><div class="visual" data-cat="'+esc(p.categorie)+'" id="gallery-main"></div><div class="gallery-tabs" id="gallery-tabs"></div><div class="notice">'+(imgs.length?'Captures fournies par NEXORA Digital.':'Aperçus illustratifs : données et écrans d’exemple, non contractuels. Les captures authentiques ne sont pas encore disponibles.')+'</div></div><div><span class="'+(p.lien?'available':'soon')+'">'+(p.lien?'Disponible':'Bientôt disponible')+'</span><h2>'+esc(p.nom)+'</h2><strong>'+esc(p.accroche||'')+'</strong><p class="detail-desc">'+esc(p.description)+'</p><h3>Ce que vous pouvez faire</h3><ul>'+(p.features||[]).map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul><h3>Pour qui ?</h3><p class="detail-desc">'+esc(p.public||'Entrepreneurs et équipes')+'</p><div class="purchase"><div class="price"><small>Prix affiché</small>'+esc(p.prix)+'</div>'+(p.lien?'<a class="btn primary" href="'+esc(normalizeLink(p.lien))+'" target="_blank" rel="noopener">Acheter sur Chariow ↗</a>':'<a class="btn outline" href="https://wa.me/22899260927?text='+encodeURIComponent('Bonjour, je souhaite être informé de la disponibilité du logiciel '+p.nom)+'" target="_blank" rel="noopener">Être informé ↗</a>')+'</div><div class="detail-foot">Format annoncé : fichier HTML à ouvrir dans un navigateur récent. Vérifiez les conditions de livraison et le tarif final sur Chariow.</div></div></div>';gallery(p,0);$('detail-title').textContent=p.nom;$('detail-crumb').textContent=p.nom;renderFeatured('related',products.map((v,j)=>({p:v,i:j})).filter(x=>x.i!==i&&x.p.categorie===p.categorie&&x.p.lien).slice(0,3));}
 
-  const categories = [
-    { k: "tous", l: "Tous" },
-    { k: "vente", l: "Vente & caisse" },
-    { k: "gestion", l: "Gestion & finances" },
-    { k: "equipe", l: "Équipe & services" }
-  ];
+function hero(){let p=products[0];$('hero-visual').innerHTML=p?thumb(p)+'<div class="disclaimer">'+(validImages(p).length?'Capture du logiciel':'Interface présentée à titre illustratif')+'</div>':''}
 
-  // Rideau : se lève à l'arrivée, puis se referme avant d'aller vers une autre page
+const DRAFT='nexora_v2_draft';
+let draft=clone(base);try{const s=localStorage.getItem(DRAFT);if(s){let o=JSON.parse(s);if(o.signature===JSON.stringify(base)&&Array.isArray(o.products))draft=o.products}}catch{}
+function msg(t,bad=false){$('admin-msg').textContent=t;$('admin-msg').className='admin-message'+(bad?' error':'')}
+function saveDraft(){try{localStorage.setItem(DRAFT,JSON.stringify({signature:JSON.stringify(base),products:draft}));return true}catch{return false}}
+function lines(s){return s.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}
+function setForm(p){editing=p?draft.indexOf(p):-1;uploadedImages=[];$('a-files').value='';$('admin-title').textContent=p?'Modifier '+p.nom:'Ajouter un produit';const data=p||{};for(const [id,k] of [['a-name','nom'],['a-price','prix'],['a-link','lien'],['a-hook','accroche'],['a-audience','public'],['a-desc','description']])$(id).value=data[k]||'';$('a-cat').value=data.categorie||'gestion';$('a-features').value=(data.features||[]).join('\n');$('a-screens').value=(data.screens||[]).join('\n');$('a-images').value=(data.images||[]).join('\n');msg('')}
+function renderAdmin(){$('admin-list').innerHTML=draft.map((p,i)=>'<div class="admin-row"><div><strong>'+esc(p.nom)+'</strong><br><small>'+esc(p.prix)+' · '+(p.lien?'En ligne':'Bientôt disponible')+'</small></div><small>'+validImages(p).length+' capture(s)</small><button class="btn outline" data-edit="'+i+'">Modifier</button></div>').join('');$('admin-list').querySelectorAll('button').forEach(b=>b.onclick=()=>{setForm(draft[+b.dataset.edit]);$('admin-title').scrollIntoView({behavior:'smooth'})})}
+$('a-files').onchange=async()=>{uploadedImages=[];try{for(const f of $('a-files').files){if(!/^image\/(png|jpeg|webp)$/.test(f.type)||f.size>4e6)throw Error('Images PNG, JPG ou WebP uniquement, 4 Mo maximum par fichier.');const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)});uploadedImages.push(data)}msg(uploadedImages.length+' image(s) prête(s) à être intégrée(s).')}catch(e){uploadedImages=[];msg(e.message||'Import impossible.',true)}};
+$('save-product').onclick=()=>{try{const nom=$('a-name').value.trim(),description=$('a-desc').value.trim();if(!nom||!description)throw Error('Nom et description obligatoires.');if(draft.some((p,i)=>i!==editing&&norm(p.nom)===norm(nom)))throw Error('Ce produit existe déjà.');const images=[...lines($('a-images').value),...uploadedImages];if(images.some(x=>!safeImage(x)))throw Error('Une image possède une URL ou un chemin invalide.');const p={nom,prix:$('a-price').value.trim()||'Prix à venir',categorie:$('a-cat').value,lien:normalizeLink($('a-link').value),accroche:$('a-hook').value.trim(),public:$('a-audience').value.trim(),description,features:lines($('a-features').value),screens:lines($('a-screens').value),images};if(!p.screens.length)p.screens=['Vue générale'];if(editing<0)draft.push(p);else draft[editing]=p;const saved=saveDraft();renderAdmin();setForm(null);msg(saved?'Brouillon enregistré. Téléchargez le fichier pour publier.':'Brouillon en mémoire uniquement. Téléchargez-le avant de fermer.')}catch(e){msg(e.message,true)}};
+$('cancel-edit').onclick=()=>setForm(null);
+$('discard').onclick=()=>{if(confirm('Annuler les modifications locales non publiées ?')){draft=clone(base);try{localStorage.removeItem(DRAFT)}catch{}setForm(null);renderAdmin();msg('Brouillon réinitialisé.')}};
+$('export').onclick=()=>{const root=document.documentElement.cloneNode(true);const get=id=>root.querySelector('#'+id);get('product-data').textContent=JSON.stringify(draft).replace(/</g,'\\u003c');for(const id of ['catalog','hero-visual','filters','count','detail','related','featured','admin-list','admin-msg'])get(id).innerHTML='';root.querySelectorAll('.page-view').forEach(v=>v.hidden=v.dataset.page!=='accueil');root.querySelectorAll('[data-nav]').forEach(a=>a.removeAttribute('aria-current'));get('site-nav').classList.remove('open');get('menu-toggle').setAttribute('aria-expanded','false');get('public').removeAttribute('hidden');get('admin').setAttribute('hidden','');root.querySelectorAll('input,textarea').forEach(x=>{x.removeAttribute('value');if(x.tagName==='TEXTAREA')x.textContent=''});const url=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+root.outerHTML],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Fichier exporté. Remplacez index.html sur GitHub après vérification.')};
 
-  let filtre = "tous";
-  const fbox = document.getElementById("filtres");
-  categories.forEach(c => {
-    const b = document.createElement("button");
-    b.textContent = c.l;
-    b.dataset.k = c.k;
-    b.onclick = () => { filtre = c.k; majFiltres(); afficher(); };
-    fbox.appendChild(b);
-  });
-  function majFiltres() { fbox.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.k === filtre)); }
-
-  const grille = document.getElementById("produits-grille");
-  let observateur = null;
-  function afficher() {
-    grille.innerHTML = "";
-    if (observateur) observateur.disconnect();
-    observateur = new IntersectionObserver(entrees => entrees.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add("visible"); observateur.unobserve(e.target); }
-    }), { threshold: 0.12 });
-    PRODUITS.filter(p => filtre === "tous" || p.categorie === filtre).forEach((p, i) => {
-      const carte = document.createElement("div");
-      carte.className = "carte";
-      carte.style.transitionDelay = (i * 0.04) + "s";
-      const dispo = !!p.lien;
-      carte.innerHTML =
-        '<span class="tag">' + (dispo ? "Disponible" : "Bientôt") + '</span>' +
-        '<h3></h3><div class="desc"></div>' +
-        '<div class="prix">' + (p.prix || "Prix à venir") + '</div>' +
-        '<a class="btn btn-vert" ' + (dispo ? 'href="' + p.lien + '" target="_blank" rel="noopener"' : '') + '>' +
-          (dispo ? 'Acheter' : 'Bientôt disponible') + '</a>';
-      carte.querySelector("h3").textContent = p.nom;
-      carte.querySelector(".desc").textContent = p.description;
-      if (!dispo) carte.querySelector("a").setAttribute("disabled", "");
-      // Effet 3D au survol
-      carte.addEventListener("mousemove", ev => {
-        const r = carte.getBoundingClientRect();
-        const x = (ev.clientX - r.left) / r.width - 0.5, y = (ev.clientY - r.top) / r.height - 0.5;
-        carte.style.transform = "translateY(-6px) rotateX(" + (-y * 8) + "deg) rotateY(" + (x * 8) + "deg)";
-      });
-      carte.addEventListener("mouseleave", () => { carte.style.transform = ""; });
-      grille.appendChild(carte);
-      observateur.observe(carte);
-    });
-    // Ondulation au clic sur Acheter
-    grille.querySelectorAll(".btn").forEach(b => b.addEventListener("click", ev => {
-      if (b.hasAttribute("disabled")) return;
-      const r = b.getBoundingClientRect(), o = document.createElement("span");
-      o.className = "onde";
-      o.style.width = o.style.height = Math.max(r.width, r.height) + "px";
-      o.style.left = (ev.clientX - r.left - Math.max(r.width, r.height) / 2) + "px";
-      o.style.top = (ev.clientY - r.top - Math.max(r.width, r.height) / 2) + "px";
-      b.appendChild(o);
-    }));
-  }
-  majFiltres();
-  afficher();
-
-  // Changement de vue avec rideau
-  const rideau = document.getElementById("rideau");
-  const vues = { accueil: document.getElementById("vue-accueil"), produits: document.getElementById("vue-produits"), admin: document.getElementById("vue-admin") };
-  let vueCourante = null;
-  function montre(nom) {
-    Object.keys(vues).forEach(k => vues[k].hidden = k !== nom);
-    document.getElementById("nav-accueil").hidden = nom !== "accueil";
-    document.getElementById("nav-produits").hidden = nom === "accueil";
-    vueCourante = nom;
-    window.scrollTo(0, 0);
-    if (nom === "produits" && typeof afficher === "function") afficher();
-  }
-  function change(nom) {
-    if (nom === vueCourante) return;
-    rideau.classList.remove("entree", "sortie");
-    void rideau.offsetWidth;
-    rideau.style.transformOrigin = "bottom";
-    rideau.classList.add("sortie");
-    setTimeout(() => {
-      montre(nom);
-      rideau.classList.remove("sortie");
-      void rideau.offsetWidth;
-      rideau.style.transformOrigin = "";
-      rideau.classList.add("entree");
-    }, 650);
-  }
-  function depuisHash() {
-    const h = location.hash.replace("#", "");
-    if (h === "produits" || h === "admin") change(h); else { if (vueCourante === null) montre("accueil"); else change("accueil"); }
-  }
-  document.querySelectorAll("a.vers-produits, a.retour, a.logo").forEach(l => l.addEventListener("click", ev => {
-    const cible = (l.getAttribute("href") || "").replace("#", "");
-    if (cible === "produits" || cible === "accueil") { ev.preventDefault(); try { history.replaceState(null, "", "#" + cible); } catch (e) { /* aperçu sans historique : on ignore */ } change(cible); }
-  }));
-  window.addEventListener("hashchange", depuisHash);
-  // Première vue : rideau qui se lève
-  rideau.classList.add("entree");
-  depuisHash();
+function slug(s){return norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+function productHash(i){return '#logiciel/'+(i+1)+'-'+slug(products[i].nom)}
+function openDetail(i){if(products[i])location.hash=productHash(i)}
+function renderFeatured(id,list){$(id).innerHTML=list.map(({p,i})=>'<a class="featured-card" href="'+esc(productHash(i))+'">'+thumb(p)+'<h3>'+esc(p.nom)+'</h3><p>'+esc(p.accroche||p.description)+'</p><div class="price">'+esc(p.prix)+'</div><span class="textlink">Voir le logiciel →</span></a>').join('')}
+const views=['accueil','vision','solutions','produits','detail','assistance','contact'];
+const titles={accueil:'Le quotidien change. Votre gestion aussi.',vision:"L’entreprise et notre vision",solutions:'Nos solutions numériques',produits:'Catalogue des logiciels',assistance:'Assistance et questions fréquentes',contact:'Contact',admin:'Administration'};
+let currentRoute='';
+function route(){
+ const hash=location.hash.replace(/^#/,'')||'accueil';const parts=hash.split('/');let page=parts[0],index=-1;
+ if(page==='faq'||page==='fonctionnement')page='assistance';
+ if(page==='logiciel'){let match=(parts[1]||'').match(/^(\d+)-(.+)$/);if(match){index=Number(match[1])-1;if(!products[index]||slug(products[index].nom)!==match[2])index=products.findIndex(p=>slug(p.nom)===match[2])}page=index>=0&&products[index]?'detail':'produits'}
+ if(page!=='admin'&&!views.includes(page))page='accueil';
+ const admin=page==='admin';$('admin').hidden=!admin;$('public').hidden=admin;
+ views.forEach(v=>{const el=$('page-'+v);el.hidden=page!==v;});
+ document.querySelectorAll('[data-nav]').forEach(a=>{const active=a.dataset.nav===(page==='detail'?'produits':page);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ $('site-nav').classList.remove('open');$('menu-toggle').setAttribute('aria-expanded','false');
+ if(admin)renderAdmin();
+ else if(page==='accueil'){hero();$('home-count').textContent=products.length;renderFeatured('featured',products.map((p,i)=>({p,i})).filter(x=>x.p.lien).slice(0,3))}
+ else if(page==='produits'){if(['vente','gestion','equipe','dispo'].includes(parts[1])){filter=parts[1];query=''}else if(currentRoute!=='detail'){filter='tous';query=''}filterUI();render()}
+ else if(page==='detail')showDetail(index);
+ document.title=(page==='detail'?products[index].nom:titles[page])+' | NEXORA Digital';
+ const video=document.querySelector('#page-accueil video');if(video){if(page==='accueil'){const playing=video.play();if(playing&&playing.catch)playing.catch(()=>{})}else video.pause()}
+ currentRoute=page;window.scrollTo(0,0);
+}
+$('menu-toggle').onclick=()=>{const expanded=$('site-nav').classList.toggle('open');$('menu-toggle').setAttribute('aria-expanded',String(expanded))};
+$('contact-form').addEventListener('submit',e=>{e.preventDefault();const message='Bonjour NEXORA Digital,\nNom : '+$('contact-name').value.trim()+'\nActivité : '+$('contact-activity').value.trim()+'\nBesoin : '+$('contact-topic').value+'\nMessage : '+$('contact-message').value.trim();window.open('https://wa.me/22899260927?text='+encodeURIComponent(message),'_blank','noopener')});
+window.addEventListener('hashchange',route);route();
 
 </script>
-<script>
-  const BASE_CHARIOW = "https://hkhsopvx.mychariow.co/";
-  const CLE = "nexora_admin_brouillon";
-  function lireBrouillon() { try { return JSON.parse(localStorage.getItem(CLE) || "null"); } catch (e) { return null; } }
-  const etat = lireBrouillon() || { produits: JSON.parse(JSON.stringify(PRODUITS)), modifies: [] };
-  const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) { /* stockage indisponible : modifications gardées le temps de la page */ } };
-  const $ = id => document.getElementById(id);
-  const nomCat = { vente: "Vente & caisse", gestion: "Gestion & finances", equipe: "Équipe & services" };
-
-  // Transforme un lien produit Chariow en lien de paiement
-  function lienPaiement(saisie) {
-    const s = (saisie || "").trim();
-    if (!s) return { ok: true, lien: "" };
-    const m = s.match(/^https:\/\/hkhsopvx\.mychariow\.co\/(prd_[a-z0-9]+)(\/checkout)?\/?$/i);
-    if (!m) return { ok: false, lien: "" };
-    return { ok: true, lien: BASE_CHARIOW + m[1] + "/checkout" };
-  }
-
-  function afficherListe() {
-    const corps = $("liste");
-    corps.innerHTML = "";
-    etat.produits.forEach((p, i) => {
-      const tr = document.createElement("tr");
-      if (p.nouveau) tr.className = "nouveau";
-      tr.innerHTML =
-        '<td></td>' +
-        '<td><input data-i="' + i + '" data-champ="prix" value="' + (p.prix || "").replace(/"/g, "&quot;") + '"></td>' +
-        '<td><input data-i="' + i + '" data-champ="lien" value="' + (p.lien || "").replace(/"/g, "&quot;") + '" placeholder="https://hkhsopvx.mychariow.co/prd_…"></td>' +
-        '<td><span class="badge ' + (p.lien ? "" : "non") + '">' + (p.lien ? "En ligne" : "Bientôt") + '</span></td>' +
-        '<td>' + (p.nouveau ? '<button class="retirer" data-retirer="' + i + '">Retirer</button>' : '') + '</td>';
-      tr.querySelector("td").textContent = p.nom + (p.nouveau ? " (nouveau)" : "") + " · " + nomCat[p.categorie];
-      corps.appendChild(tr);
-    });
-    corps.querySelectorAll("input").forEach(inp => inp.addEventListener("change", () => {
-      const p = etat.produits[+inp.dataset.i];
-      if (inp.dataset.champ === "lien") {
-        const r = lienPaiement(inp.value);
-        if (!r.ok) { $("msg-fichier").className = "msg ko"; $("msg-fichier").textContent = "Lien refusé pour « " + p.nom + " ». Il doit commencer par " + BASE_CHARIOW + "prd_…"; inp.value = p.lien || ""; return; }
-        p.lien = r.lien;
-      } else {
-        p.prix = inp.value.trim() ? inp.value.trim() + " FCFA" : "";
-      }
-      sauve(); afficherListe();
-    }));
-    corps.querySelectorAll("[data-retirer]").forEach(b => b.addEventListener("click", () => {
-      etat.produits.splice(+b.dataset.retirer, 1); sauve(); afficherListe();
-    }));
-  }
-
-  $("ajouter").addEventListener("click", () => {
-    const nom = $("nom").value.trim(), prix = $("prix").value.trim(), desc = $("description").value.trim();
-    const msg = $("msg-ajout");
-    if (!nom) { msg.className = "msg ko"; msg.textContent = "Indiquez le nom du produit."; return; }
-    if (etat.produits.some(p => p.nom.toLowerCase() === nom.toLowerCase())) { msg.className = "msg ko"; msg.textContent = "Ce nom existe déjà."; return; }
-    if (!desc) { msg.className = "msg ko"; msg.textContent = "Ajoutez une description."; return; }
-    const r = lienPaiement($("lien").value);
-    if (!r.ok) { msg.className = "msg ko"; msg.textContent = "Lien refusé. Il doit commencer par " + BASE_CHARIOW + "prd_…"; return; }
-    etat.produits.push({ nom: nom, prix: prix ? Number(prix).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ") + " FCFA" : "Prix à venir",
-      lien: r.lien, categorie: $("categorie").value, description: desc, nouveau: true });
-    sauve(); afficherListe();
-    ["nom", "prix", "lien", "description"].forEach(id => $(id).value = "");
-    msg.className = "msg ok"; msg.textContent = "Produit ajouté à la liste. Pensez à télécharger index.html.";
-  });
-
-  function contenuFichier() {
-    const lignes = etat.produits.map(p =>
-      "  { nom: " + JSON.stringify(p.nom) + ", prix: " + JSON.stringify(p.prix || "") + ", lien: " + JSON.stringify(p.lien || "") +
-      ", categorie: " + JSON.stringify(p.categorie) + ",\n    description: " + JSON.stringify(p.description) + " }");
-    const debut = "/*PRODUITS_" + "DEBUT*/", fin = "/*PRODUITS_" + "FIN*/";
-    const bloc = debut + "\nconst PRODUITS = [\n" + lignes.join(",\n") + "\n];\n" + fin;
-    const page = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-    const motif = new RegExp("\\/\\*PRODUITS_" + "DEBUT\\*\\/[\\s\\S]*?\\/\\*PRODUITS_" + "FIN\\*\\/");
-    return page.replace(motif, () => bloc);
-  }
-
-  $("telecharger").addEventListener("click", () => {
-    const blob = new Blob([contenuFichier()], { type: "text/html;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = "index.html"; a.click();
-    $("msg-fichier").className = "msg ok";
-    $("msg-fichier").textContent = "index.html téléchargé. Remplacez le fichier index.html du site, puis rechargez la page.";
-  });
-
-  $("effacer-brouillon").addEventListener("click", () => {
-    if (!confirm("Annuler toutes les modifications non téléchargées ?")) return;
-    try { localStorage.removeItem(CLE); } catch (e) {} location.reload();
-  });
-
-  afficherListe();
-</script>
-</body>
-</html>
+</body></html>
