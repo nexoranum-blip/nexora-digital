@@ -582,6 +582,8 @@ const titles={accueil:'Le quotidien change. Votre gestion aussi.','services-web'
 let currentRoute='';
 function route(){
  const hash=location.hash.replace(/^#/,'')||'accueil';const parts=hash.split('/');let page=parts[0],index=-1;
+ const focusContactForm=hash==='contact-form';
+ if(focusContactForm)page='contact';
  if(page==='faq'||page==='fonctionnement')page='assistance';
  if(page==='logiciel'){let match=(parts[1]||'').match(/^(\d+)-(.+)$/);if(match){index=Number(match[1])-1;if(!products[index]||slug(products[index].nom)!==match[2])index=products.findIndex(p=>slug(p.nom)===match[2])}page=index>=0&&products[index]?'detail':'produits'}
  if(page!=='admin'&&!views.includes(page))page='accueil';
@@ -597,6 +599,7 @@ function route(){
  const video=document.querySelector('#page-accueil video');if(video){if(page==='accueil'){const playing=video.play();if(playing&&playing.catch)playing.catch(()=>{})}else video.pause()}
  const presentationVideo=document.getElementById('presentation-video');if(presentationVideo&&page!=='accueil')presentationVideo.pause();
  currentRoute=page;window.scrollTo(0,0);
+ if(focusContactForm){requestAnimationFrame(()=> $('contact-form').scrollIntoView({behavior:'smooth',block:'start'}));}
 }
 $('menu-toggle').onclick=()=>{const expanded=$('site-nav').classList.toggle('open');$('menu-toggle').setAttribute('aria-expanded',String(expanded))};
 $('contact-form').addEventListener('submit',e=>{e.preventDefault();const message='Bonjour NEXORA Digital,\nNom : '+$('contact-name').value.trim()+'\nActivité : '+$('contact-activity').value.trim()+'\nBesoin : '+$('contact-topic').value+'\nMessage : '+$('contact-message').value.trim();window.open('https://wa.me/22893753854?text='+encodeURIComponent(message),'_blank','noopener')});
